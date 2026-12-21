@@ -289,7 +289,7 @@ function generateDokumen(){
     <div style="font-size:15pt;font-weight:bold;color:#0f5132;margin:6px 0">${escapeHtml(d.namaMadrasah.toUpperCase())}</div>
     <div style="font-size:10pt;color:#555">Kode Dokumen: ${escapeHtml(d.kodeDokumen)}<br>Tahun Ajaran ${escapeHtml(d.tahunAjaran)} &nbsp;|&nbsp; Semester ${escapeHtml(d.semester)}</div>
     <div class="cover-title">MODUL AJAR<br>KURIKULUM MERDEKA<br>BERBASIS CINTA (KBC)<br>& DEEP LEARNING</div>
-    <div class="cover-sub">Mata Pelajaran ${escapeHtml(d.mataPelajaran)}<br>${escapeHtml(d.fase)} — ${escapeHtml(d.kelas)}</div>
+    <div class="cover-sub"> ${escapeHtml(d.mataPelajaran)}<br>${escapeHtml(d.fase)} — ${escapeHtml(d.kelas)}</div>
     <div class="cover-materi">${escapeHtml(d.materiPokok)}</div>
     <div class="cover-info">
       <strong>Disusun Oleh:</strong><br>${escapeHtml(d.namaGuru)}<br>${d.nipGuru?"NIP. "+escapeHtml(d.nipGuru):""}<br><br>
