@@ -1,625 +1,253 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generator Modul Ajar KBC & Deep Learning - MTs ASSALAM LEMAHSUGIH</title>
-    <style>
-        :root {
-            --primary: #0f5132;
-            --primary-dark: #0a3622;
-            --primary-light: #198754;
-            --primary-soft: #e9f5ee;
-            --gold: #d4af37;
-            --bg-body: #eef3f0;
-            --surface: #ffffff;
-            --text-main: #1f2937;
-            --text-muted: #5b6670;
-            --border: #d1ddd6;
-            --radius: 10px;
-            --shadow: 0 4px 16px rgba(15, 81, 50, 0.08);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            line-height: 1.5;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        .app-header {
-            background: linear-gradient(115deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
-            color: #ffffff;
-            display: flex;
-            align-items: stretch;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 14px 20px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-            position: relative;
-            overflow: hidden;
-        }
-        .header-left { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; z-index: 2; }
-        .logo-wrapper { display: flex; flex-direction: column; align-items: center; gap: 5px; flex-shrink: 0; }
-        .logo-box {
-            width: 82px; height: 82px; background: #ffffff; border: 2.5px solid var(--gold);
-            border-radius: 12px; display: flex; align-items: center; justify-content: center;
-            overflow: hidden; cursor: pointer; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
-        }
-        .logo-box:hover { transform: scale(1.04); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.55); }
-        .logo-box img, .logo-box svg { width: 100%; height: 100%; object-fit: contain; display: block; }
-        .header-titles { min-width: 0; }
-        .header-titles h1 { font-size: clamp(1.2rem, 2.3vw, 1.85rem); font-weight: 800; letter-spacing: 0.4px; line-height: 1.2; color: #ffffff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
-        .header-titles p { font-size: clamp(0.8rem, 1.2vw, 0.98rem); color: #e6f4ec; margin-top: 4px; font-weight: 500; }
-        .header-upload-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-        .btn-header-mini {
-            background: rgba(255, 255, 255, 0.16); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.42);
-            padding: 5px 10px; border-radius: 6px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 5px;
-        }
-        .btn-header-mini:hover { background: rgba(255, 255, 255, 0.28); }
-        .btn-header-mini.reset { background: rgba(220, 53, 69, 0.28); border-color: rgba(255, 193, 198, 0.6); }
-        .btn-header-mini.reset:hover { background: rgba(220, 53, 69, 0.5); }
-        .header-right { display: flex; align-items: center; flex-shrink: 0; z-index: 2; }
-        .gate-box {
-            width: 320px; height: 112px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.55);
-            overflow: hidden; background: #d7f0df; cursor: pointer; position: relative;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); transition: transform 0.18s ease, box-shadow 0.18s ease;
-        }
-        .gate-box:hover { transform: scale(1.02); box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.55); }
-        .gate-box img, .gate-box svg { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .gate-hint {
-            position: absolute; bottom: 0; left: 0; right: 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.68));
-            color: #ffffff; font-size: 0.7rem; padding: 12px 8px 4px; text-align: right; font-weight: 500; pointer-events: none;
-        }
-        .sub-bar {
-            background: #072919; color: #d1e7dd; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.3px;
-            padding: 7px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-            border-bottom: 2px solid var(--gold);
-        }
-        .sub-bar .copyright { color: #f4d87c; }
-        .hidden-file-input { display: none; }
-        .main-workspace {
-            display: grid; grid-template-columns: minmax(340px, 430px) 1fr; gap: 18px;
-            padding: 18px 20px 28px; max-width: 1600px; width: 100%; margin: 0 auto; flex: 1; align-items: start;
-        }
-        .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-        .panel-header {
-            background: var(--primary); color: #ffffff; padding: 12px 16px; font-size: 0.92rem; font-weight: 700;
-            letter-spacing: 0.3px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-        }
-        .panel-header .badge { background: rgba(255, 255, 255, 0.2); font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
-        .form-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .form-group { display: flex; flex-direction: column; gap: 5px; }
-        .form-group label { font-size: 0.82rem; font-weight: 700; color: var(--primary-dark); }
-        .form-group input[type="text"], .form-group select, .form-group textarea {
-            width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5cf; border-radius: 7px;
-            font-size: 0.86rem; font-family: inherit; color: var(--text-main); background: #fcfdfd;
-        }
-        .form-group input[type="text"]:focus, .form-group select:focus, .form-group textarea:focus {
-            outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.15); background: #ffffff;
-        }
-        .form-group textarea { min-height: 62px; resize: vertical; }
-        .checkbox-card { background: var(--primary-soft); border: 1px solid #cce3d6; border-radius: 8px; padding: 10px 12px; }
-        .checkbox-card-title { font-size: 0.8rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px; }
-        .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
-        .checkbox-item { display: flex; align-items: flex-start; gap: 6px; font-size: 0.78rem; color: var(--text-main); cursor: pointer; line-height: 1.3; }
-        .checkbox-item input[type="checkbox"] { margin-top: 2px; accent-color: var(--primary); width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; }
-        .action-buttons { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-        .action-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .btn {
-            border: none; border-radius: 8px; padding: 10px 12px; font-size: 0.84rem; font-weight: 700;
-            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-            transition: transform 0.12s ease, filter 0.16s ease;
-        }
-        .btn:active { transform: translateY(1px); }
-        .btn:hover { filter: brightness(1.06); }
-        .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: #ffffff; padding: 12px 14px; font-size: 0.92rem; box-shadow: 0 3px 10px rgba(15, 81, 50, 0.25); }
-        .btn-print { background: #1e3a5f; color: #ffffff; }
-        .btn-word { background: #1d6f42; color: #ffffff; }
-        .btn-prompt { background: #9a6b00; color: #ffffff; }
-        .preview-scroll { background: #dce3de; padding: 20px; overflow-x: auto; display: flex; justify-content: center; }
-        .paper-a4 {
-            width: 100%; max-width: 210mm; min-height: 297mm; background: #ffffff; color: #111827;
-            padding: 18mm 18mm 20mm; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18); border-radius: 3px;
-            font-family: "Times New Roman", Times, Georgia, serif; font-size: 11.5pt; line-height: 1.48; outline: none;
-        }
-        .paper-a4:focus { box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.35), 0 8px 28px rgba(0, 0, 0, 0.18); }
-        .doc-kop { display: flex; align-items: center; gap: 14px; border-bottom: 3px double #000000; padding-bottom: 10px; margin-bottom: 14px; }
-        .doc-kop-logo { width: 68px; height: 68px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-        .doc-kop-logo img, .doc-kop-logo svg { width: 100%; height: 100%; object-fit: contain; }
-        .doc-kop-text { flex: 1; text-align: center; padding-right: 40px; }
-        .doc-kop-text .instansi { font-size: 11pt; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; }
-        .doc-kop-text .madrasah-name { font-size: 15pt; font-weight: bold; color: #0f5132; text-transform: uppercase; margin: 2px 0; }
-        .doc-kop-text .judul-dokumen { font-size: 10.5pt; font-weight: bold; margin-top: 2px; }
-        .doc-section-title { font-size: 11.5pt; font-weight: bold; background: #e9f5ee; border-left: 4px solid #0f5132; padding: 4px 8px; margin: 14px 0 8px; color: #0a3622; text-transform: uppercase; }
-        .doc-table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 10.8pt; }
-        .doc-table th, .doc-table td { border: 1px solid #444444; padding: 5px 8px; vertical-align: top; }
-        .doc-table th { background: #eef5f0; font-weight: bold; text-align: left; }
-        .doc-table.info-table td:first-child { width: 34%; font-weight: bold; background: #f8fbf9; }
-        .doc-list { margin: 4px 0 8px 20px; }
-        .doc-list li { margin-bottom: 3px; }
-        .doc-subhead { font-weight: bold; margin: 8px 0 3px; color: #0f5132; }
-        .doc-box { border: 1px solid #888888; border-radius: 4px; padding: 8px 12px; margin: 6px 0 10px; background: #fcfdfd; }
-        .doc-signature { display: flex; justify-content: space-between; margin-top: 26px; page-break-inside: avoid; }
-        .sig-col { width: 44%; text-align: center; font-size: 11pt; }
-        .sig-space { height: 58px; }
-        .sig-name { font-weight: bold; text-decoration: underline; }
-        .doc-footer-copy { margin-top: 22px; padding-top: 8px; border-top: 1px dashed #999999; text-align: center; font-size: 9pt; color: #555555; font-style: italic; }
-        .toast {
-            position: fixed; bottom: 22px; right: 22px; background: #0a3622; color: #ffffff;
-            padding: 11px 16px; border-radius: 8px; border-left: 4px solid var(--gold);
-            font-size: 0.85rem; font-weight: 600; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-            opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; z-index: 9999;
-        }
-        .toast.show { opacity: 1; transform: translateY(0); }
-        @media (max-width: 1024px) {
-            .main-workspace { grid-template-columns: 1fr; }
-            .gate-box { width: 220px; height: 92px; }
-        }
-        @media (max-width: 720px) {
-            .app-header { flex-direction: column; padding: 14px; }
-            .header-left { align-items: flex-start; }
-            .gate-box { width: 100%; height: 120px; }
-            .form-row-2, .checkbox-grid, .action-row-3 { grid-template-columns: 1fr; }
-            .preview-scroll { padding: 10px; }
-            .paper-a4 { padding: 12mm 8mm; font-size: 10.5pt; }
-            .doc-kop-text { padding-right: 0; }
-        }
-        @media print {
-            @page { size: A4; margin: 14mm 15mm; }
-            body { background: #ffffff !important; }
-            .app-header, .sub-bar, .form-panel, .preview-panel-header, .toast { display: none !important; }
-            .main-workspace { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
-            .panel { border: none !important; box-shadow: none !important; border-radius: 0 !important; }
-            .preview-scroll { padding: 0 !important; background: #ffffff !important; overflow: visible !important; }
-            .paper-a4 { box-shadow: none !important; padding: 0 !important; max-width: none !important; min-height: auto !important; font-size: 11pt; }
-            .doc-section-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .doc-table th, .doc-table.info-table td:first-child { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generator Modul Ajar KBC & Deep Learning - MTs ASSALAM LEMAHSUGIH</title>
+<style>
+:root{--primary:#0f5132;--primary-dark:#0a3622;--primary-light:#198754;--primary-soft:#e9f5ee;--gold:#d4af37;--bg-body:#eef3f0;--surface:#fff;--text-main:#1f2937;--border:#d1ddd6;--radius:10px;--shadow:0 4px 16px rgba(15,81,50,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg-body);color:var(--text-main);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+.app-header{background:linear-gradient(115deg,var(--primary-dark) 0%,var(--primary) 55%,var(--primary-light) 100%);color:#fff;display:flex;align-items:stretch;justify-content:space-between;gap:16px;padding:14px 20px}
+.header-left{display:flex;align-items:center;gap:16px;flex:1;min-width:0}
+.logo-box{width:82px;height:82px;background:#fff;border:2.5px solid var(--gold);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.logo-box img,.logo-box svg{width:100%;height:100%;object-fit:contain}
+.header-titles h1{font-size:clamp(1.2rem,2.3vw,1.85rem);font-weight:800}
+.header-titles p{font-size:.9rem;color:#e6f4ec;margin-top:4px}
+.header-upload-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn-header-mini{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.42);padding:5px 10px;border-radius:6px;font-size:.76rem;font-weight:600;cursor:pointer}
+.btn-header-mini.reset{background:rgba(220,53,69,.28)}
+.btn-auto{background:#0f5132;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-size:.75rem;font-weight:700;cursor:pointer;margin-top:4px}
+.btn-auto:hover{filter:brightness(1.1)}
+.header-right{display:flex;align-items:center}
+.gate-box{width:320px;height:112px;border-radius:12px;border:2px solid rgba(255,255,255,.55);overflow:hidden;background:#d7f0df;cursor:pointer;position:relative}
+.gate-box img,.gate-box svg{width:100%;height:100%;object-fit:cover}
+.gate-hint{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.68));color:#fff;font-size:.7rem;padding:12px 8px 4px;text-align:right}
+.sub-bar{background:#072919;color:#d1e7dd;font-size:.76rem;font-weight:600;padding:7px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--gold)}
+.sub-bar .copyright{color:#f4d87c}
+.hidden-file-input{display:none}
+.main-workspace{display:grid;grid-template-columns:minmax(340px,430px) 1fr;gap:18px;padding:18px 20px 28px;max-width:1600px;width:100%;margin:0 auto;flex:1;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.panel-header{background:var(--primary);color:#fff;padding:12px 16px;font-size:.92rem;font-weight:700;display:flex;justify-content:space-between}
+.panel-header .badge{background:rgba(255,255,255,.2);font-size:.72rem;padding:3px 8px;border-radius:999px}
+.form-body{padding:16px;display:flex;flex-direction:column;gap:12px}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group label{font-size:.82rem;font-weight:700;color:var(--primary-dark)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:8px 10px;border:1.5px solid #cbd5cf;border-radius:7px;font-size:.86rem;font-family:inherit;background:#fcfdfd}
+.form-group textarea{min-height:62px;resize:vertical}
+.form-group textarea.tall{min-height:90px}
+.form-group textarea.auto-field{background:#fffbe6;border-color:#e6c200}
+.hint{font-size:.75rem;color:#5b6670;font-style:italic}
+.checkbox-card{background:var(--primary-soft);border:1px solid #cce3d6;border-radius:8px;padding:10px 12px}
+.checkbox-card-title{font-size:.8rem;font-weight:800;color:var(--primary-dark);margin-bottom:8px;text-transform:uppercase}
+.checkbox-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.checkbox-item{display:flex;gap:6px;font-size:.78rem;cursor:pointer}
+.checkbox-item input{accent-color:var(--primary);width:15px;height:15px}
+.action-buttons{display:flex;flex-direction:column;gap:8px}
+.action-row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn{border:none;border-radius:8px;padding:10px 12px;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;padding:12px 14px;font-size:.92rem}
+.btn-print{background:#1e3a5f;color:#fff}.btn-word{background:#1d6f42;color:#fff}.btn-prompt{background:#9a6b00;color:#fff}
+.preview-scroll{background:#dce3de;padding:20px;overflow-x:auto;display:flex;justify-content:center}
+.paper-a4{width:100%;max-width:210mm;min-height:297mm;background:#fff;color:#111827;padding:18mm 18mm 20mm;box-shadow:0 8px 28px rgba(0,0,0,.18);font-family:"Times New Roman",Times,serif;font-size:11.5pt;line-height:1.48;outline:none}
+.doc-kop{display:flex;align-items:center;gap:14px;border-bottom:3px double #000;padding-bottom:10px;margin-bottom:14px}
+.doc-kop-logo{width:68px;height:68px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.doc-kop-logo img,.doc-kop-logo svg{width:100%;height:100%;object-fit:contain}
+.doc-kop-text{flex:1;text-align:center;padding-right:40px}
+.doc-kop-text .instansi{font-size:11pt;font-weight:bold;text-transform:uppercase}
+.doc-kop-text .madrasah-name{font-size:15pt;font-weight:bold;color:#0f5132;text-transform:uppercase}
+.doc-kop-text .judul-dokumen{font-size:10.5pt;font-weight:bold}
+.doc-section-title{font-size:11.5pt;font-weight:bold;background:#e9f5ee;border-left:4px solid #0f5132;padding:4px 8px;margin:14px 0 8px;color:#0a3622;text-transform:uppercase}
+.doc-table{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:10.8pt}
+.doc-table th,.doc-table td{border:1px solid #444;padding:5px 8px;vertical-align:top}
+.doc-table th{background:#eef5f0}
+.doc-table.info-table td:first-child{width:34%;font-weight:bold;background:#f8fbf9}
+.doc-list{margin:4px 0 8px 20px}.doc-list li{margin-bottom:3px}
+.doc-subhead{font-weight:bold;margin:8px 0 3px;color:#0f5132}
+.doc-box{border:1px solid #888;border-radius:4px;padding:8px 12px;margin:6px 0 10px;background:#fcfdfd}
+.doc-signature{display:flex;justify-content:space-between;margin-top:26px}
+.sig-col{width:44%;text-align:center;font-size:11pt}.sig-space{height:58px}.sig-name{font-weight:bold;text-decoration:underline}
+.doc-footer-copy{margin-top:22px;padding-top:8px;border-top:1px dashed #999;text-align:center;font-size:9pt;color:#555;font-style:italic}
+.toast{position:fixed;bottom:22px;right:22px;background:#0a3622;color:#fff;padding:11px 16px;border-radius:8px;border-left:4px solid var(--gold);font-size:.85rem;font-weight:600;opacity:0;transform:translateY(16px);pointer-events:none;transition:.25s;z-index:9999}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1024px){.main-workspace{grid-template-columns:1fr}.gate-box{width:220px;height:92px}}
+@media(max-width:720px){.app-header{flex-direction:column;padding:14px}.gate-box{width:100%;height:120px}.form-row-2,.checkbox-grid,.action-row-3{grid-template-columns:1fr}.preview-scroll{padding:10px}.paper-a4{padding:12mm 8mm;font-size:10.5pt}.doc-kop-text{padding-right:0}}
+@media print{@page{size:A4;margin:14mm 15mm}body{background:#fff!important}.app-header,.sub-bar,.form-panel,.preview-panel-header,.toast{display:none!important}.main-workspace{display:block!important;padding:0!important;margin:0!important;max-width:none!important}.panel{border:none!important;box-shadow:none!important}.preview-scroll{padding:0!important;background:#fff!important}.paper-a4{box-shadow:none!important;padding:0!important;max-width:none!important;min-height:auto!important;font-size:11pt}.doc-section-title,.doc-table th,.doc-table.info-table td:first-child{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
 </head>
 <body>
-    <header class="app-header">
-        <div class="header-left">
-            <div class="logo-wrapper">
-                <div class="logo-box" id="headerLogoBox" title="Klik untuk upload Logo MTs Assalam Lemahsugih"></div>
-            </div>
-            <div class="header-titles">
-                <h1>MTs ASSALAM LEMAHSUGIH</h1>
-                <p>Kurikulum Berbasis Cinta (KBC) &amp; Deep Learning (Pembelajaran Mendalam)</p>
-                <div class="header-upload-actions">
-                    <button type="button" class="btn-header-mini" id="btnGantiLogo">📷 Ganti Logo</button>
-                    <button type="button" class="btn-header-mini" id="btnGantiGedung">🏫 Ganti Foto Gedung</button>
-                    <button type="button" class="btn-header-mini reset" id="btnResetGambar">↺ Reset Gambar</button>
-                </div>
-            </div>
-        </div>
-        <div class="header-right">
-            <div class="gate-box" id="headerGateBox" title="Klik untuk upload Foto Gedung / Gerbang MTs Assalam Lemahsugih">
-                <span class="gate-hint">Klik untuk ganti foto gedung</span>
-            </div>
-        </div>
-        <input type="file" id="inputLogoFile" class="hidden-file-input" accept="image/*">
-        <input type="file" id="inputGateFile" class="hidden-file-input" accept="image/*">
-    </header>
-    <div class="sub-bar">
-        <span>APLIKASI GENERATOR MODUL AJAR / RPP KBC &amp; DEEP LEARNING - MTs ASSALAM LEMAHSUGIH</span>
-        <span class="copyright">&copy; Hak Cipta @khang popo &amp; AI Gemini</span>
-    </div>
-    <main class="main-workspace">
-        <section class="panel form-panel">
-            <div class="panel-header">
-                <span>📝 FORMULIR INPUT DATA MODUL</span>
-                <span class="badge">Offline Ready</span>
-            </div>
-            <form class="form-body" id="modulForm">
-                <div class="form-group">
-                    <label for="namaMadrasah">Nama Madrasah</label>
-                    <input type="text" id="namaMadrasah" value="MTs Assalam Lemahsugih" required>
-                </div>
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label for="namaGuru">Nama Guru</label>
-                        <input type="text" id="namaGuru" placeholder="Contoh: Ahmad Fauzi, S.Pd.I">
-                    </div>
-                    <div class="form-group">
-                        <label for="nipGuru">NIP Guru (Opsional)</label>
-                        <input type="text" id="nipGuru" placeholder="NIP / NUPTK">
-                    </div>
-                </div>
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label for="namaKepala">Nama Kepala Madrasah</label>
-                        <input type="text" id="namaKepala" placeholder="Contoh: H. Mahmudin, M.Pd">
-                    </div>
-                    <div class="form-group">
-                        <label for="nipKepala">NIP Kepala (Opsional)</label>
-                        <input type="text" id="nipKepala" placeholder="NIP">
-                    </div>
-                </div>
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label for="mataPelajaran">Mata Pelajaran</label>
-                        <input type="text" id="mataPelajaran" placeholder="Contoh: Fiqih / Informatika" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="semester">Semester</label>
-                        <select id="semester">
-                            <option value="Ganjil">Ganjil</option>
-                            <option value="Genap">Genap</option>
-                        </select>
-                    </div>
-                </div>
+<header class="app-header">
+<div class="header-left"><div class="logo-wrapper"><div class="logo-box" id="headerLogoBox"></div></div>
+<div class="header-titles"><h1>MTs ASSALAM LEMAHSUGIH</h1><p>Kurikulum Berbasis Cinta (KBC) &amp; Deep Learning</p>
+<div class="header-upload-actions"><button type="button" class="btn-header-mini" id="btnGantiLogo">📷 Ganti Logo</button><button type="button" class="btn-header-mini" id="btnGantiGedung">🏫 Ganti Foto Gedung</button><button type="button" class="btn-header-mini reset" id="btnResetGambar">↺ Reset Gambar</button></div></div></div>
+<div class="header-right"><div class="gate-box" id="headerGateBox"><span class="gate-hint">Klik untuk ganti foto gedung</span></div></div>
+<input type="file" id="inputLogoFile" class="hidden-file-input" accept="image/*"><input type="file" id="inputGateFile" class="hidden-file-input" accept="image/*">
+</header>
+<div class="sub-bar"><span>GENERATOR MODUL AJAR / RPP KBC &amp; DEEP LEARNING - MTs ASSALAM LEMAHSUGIH</span><span class="copyright">&copy; Hak Cipta @khang popo &amp; AI Gemini</span></div>
+<main class="main-workspace">
+<section class="panel form-panel"><div class="panel-header"><span>📝 FORMULIR INPUT DATA MODUL</span><span class="badge">Auto Contoh & Pemantik</span></div>
+<form class="form-body" id="modulForm">
+<div class="form-group"><label>Nama Madrasah</label><input type="text" id="namaMadrasah" value="MTs Assalam Lemahsugih" required></div>
+<div class="form-row-2"><div class="form-group"><label>Nama Guru</label><input type="text" id="namaGuru" placeholder="Contoh: Ahmad Fauzi, S.Pd.I"></div><div class="form-group"><label>NIP Guru (Opsional)</label><input type="text" id="nipGuru" placeholder="NIP / NUPTK"></div></div>
+<div class="form-row-2"><div class="form-group"><label>Nama Kepala Madrasah</label><input type="text" id="namaKepala" placeholder="Contoh: H. Mahmudin, M.Pd"></div><div class="form-group"><label>NIP Kepala (Opsional)</label><input type="text" id="nipKepala" placeholder="NIP"></div></div>
+<div class="form-row-2"><div class="form-group"><label>Mata Pelajaran</label><input type="text" id="mataPelajaran" placeholder="Contoh: Fiqih / Informatika" required></div><div class="form-group"><label>Semester</label><select id="semester"><option>Ganjil</option><option>Genap</option></select></div></div>
+<div class="form-row-2"><div class="form-group"><label>Fase</label><select id="fase"><option>Fase A</option><option>Fase B</option><option>Fase C</option><option selected>Fase D</option><option>Fase E</option><option>Fase F</option></select></div><div class="form-group"><label>Kelas</label><select id="kelas"><option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option><option>Kelas 4</option><option>Kelas 5</option><option>Kelas 6</option><option selected>Kelas 7</option><option>Kelas 8</option><option>Kelas 9</option><option>Kelas 10</option><option>Kelas 11</option><option>Kelas 12</option></select></div></div>
+<div class="form-row-2"><div class="form-group"><label>Tahun Ajaran</label><input type="text" id="tahunAjaran" value="2026/2027" required></div><div class="form-group"><label>Alokasi Waktu</label><input type="text" id="alokasiWaktu" value="2 JP x 40 Menit" required></div></div>
+<div class="form-group"><label>Materi Pokok / Topik</label><textarea id="materiPokok" placeholder="Contoh: Ketentuan Zakat Fitrah dan Kepedulian Sosial" required></textarea></div>
 
-                <!-- ✅ DIPISAH: FASE & KELAS TERPISAH -->
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label for="fase">Fase</label>
-                        <select id="fase">
-                            <option value="Fase A">Fase A</option>
-                            <option value="Fase B">Fase B</option>
-                            <option value="Fase C">Fase C</option>
-                            <option value="Fase D" selected>Fase D</option>
-                            <option value="Fase E">Fase E</option>
-                            <option value="Fase F">Fase F</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="kelas">Kelas</label>
-                        <select id="kelas">
-                            <option value="Kelas 1">Kelas 1</option>
-                            <option value="Kelas 2">Kelas 2</option>
-                            <option value="Kelas 3">Kelas 3</option>
-                            <option value="Kelas 4">Kelas 4</option>
-                            <option value="Kelas 5">Kelas 5</option>
-                            <option value="Kelas 6">Kelas 6</option>
-                            <option value="Kelas 7" selected>Kelas 7</option>
-                            <option value="Kelas 8">Kelas 8</option>
-                            <option value="Kelas 9">Kelas 9</option>
-                            <option value="Kelas 10">Kelas 10</option>
-                            <option value="Kelas 11">Kelas 11</option>
-                            <option value="Kelas 12">Kelas 12</option>
-                        </select>
-                    </div>
-                </div>
+<div class="form-group"><label>✍️ Uraian Singkat Materi (Cukup isi ini saja!)</label><textarea id="uraianMateri" class="tall" placeholder="Tulis isi materinya di sini bos, contoh: Zakat fitrah adalah zakat jiwa sebesar 2,5 kg beras, wajib bagi setiap muslim yang mampu, dibayarkan sebelum sholat Idul Fitri, untuk membersihkan jiwa dan membantu fakir miskin..."></textarea><div class="hint">👇 Contoh & Pertanyaan di bawah akan terisi OTOMATIS dari uraian di atas.</div></div>
 
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label for="tahunAjaran">Tahun Ajaran</label>
-                        <input type="text" id="tahunAjaran" value="2026/2027" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="alokasiWaktu">Alokasi Waktu</label>
-                        <input type="text" id="alokasiWaktu" value="2 JP x 40 Menit" required>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="materiPokok">Materi Pokok / Topik yang Diajarkan</label>
-                    <textarea id="materiPokok" placeholder="Contoh: Ketentuan Zakat Fitrah dan Kepedulian Sosial" required></textarea>
-                </div>
-                <div class="checkbox-card">
-                    <div class="checkbox-card-title">💚 Pilar Cinta (KBC)</div>
-                    <div class="checkbox-grid" id="pilarKbcGroup">
-                        <label class="checkbox-item"><input type="checkbox" name="kbc" value="Cinta kepada Allah/Tuhan" checked><span>Cinta kepada Allah/Tuhan</span></label>
-                        <label class="checkbox-item"><input type="checkbox" name="kbc" value="Cinta kepada Diri Sendiri" checked><span>Cinta kepada Diri Sendiri</span></label>
-                        <label class="checkbox-item"><input type="checkbox" name="kbc" value="Cinta kepada Sesama" checked><span>Cinta kepada Sesama</span></label>
-                        <label class="checkbox-item"><input type="checkbox" name="kbc" value="Cinta kepada Lingkungan" checked><span>Cinta kepada Lingkungan</span></label>
-                        <label class="checkbox-item"><input type="checkbox" name="kbc" value="Cinta kepada Tanah Air/Bangsa"><span>Cinta kepada Tanah Air/Bangsa</span></label>
-                    </div>
-                </div>
-                <div class="checkbox-card">
-                    <div class="checkbox-card-title">🧠 Dimensi Profil Lulusan (Deep Learning)</div>
-                    <div class="checkbox-grid" id="dimensiDlGroup">
-                        <label class="checkbox-item"><input type="checkbox" name="dl" value="Keimanan &amp; Ketakwaan" checked><span>Keimanan &amp; Ketakwaan</span></label>
-                        <label class="checkbox-item"><input type="checkbox" name="dl" value="Kewargaan"><span>Kewargaan</span></label>
-                        <label class="checkbox-item"><input type="checkbox" name="dl" value="Penalaran Kritis" checked><span>Penalaran Kritis</span></label>
-                        <label class="checkbox-item"><input type="checkbox" name="dl" value="Kreativitas" checked><span>Kreativitas</span></label>
-                        <label class="checkbox-item"><input type="checkbox" name="dl" value="Kolaborasi" checked><span>Kolaborasi</span></label>
-                        <label class="checkbox-item"><input type="checkbox" name="dl" value="Kemandirian"><span>Kemandirian</span></label>
-                        <label class="checkbox-item"><input type="checkbox" name="dl" value="Kesehatan"><span>Kesehatan</span></label>
-                        <label class="checkbox-item"><input type="checkbox" name="dl" value="Komunikasi"><span>Komunikasi</span></label>
-                    </div>
-                </div>
-                <div class="action-buttons">
-                    <button type="submit" class="btn btn-primary">⚡ Generate Modul Ajar</button>
-                    <div class="action-row-3">
-                        <button type="button" class="btn btn-print" id="btnPrintPdf">🖨️ Cetak / PDF</button>
-                        <button type="button" class="btn btn-word" id="btnDownloadWord">📄 Download .doc</button>
-                        <button type="button" class="btn btn-prompt" id="btnCopyPrompt">📋 Salin Prompt AI</button>
-                    </div>
-                </div>
-            </form>
-        </section>
-        <section class="panel preview-panel">
-            <div class="panel-header preview-panel-header">
-                <span>📄 PRATINJAU DOKUMEN MODUL AJAR (KBC &amp; DEEP LEARNING)</span>
-                <span class="badge">Klik Teks untuk Edit Langsung</span>
-            </div>
-            <div class="preview-scroll">
-                <article id="paperA4" class="paper-a4" contenteditable="true" spellcheck="false"></article>
-            </div>
-        </section>
-    </main>
-    <div id="toast" class="toast">Berhasil!</div>
-    <script>
-        const STORAGE_LOGO = "mts_assalam_logo_v2";
-        const STORAGE_GATE = "mts_assalam_gate_v2";
-        const DEFAULT_LOGO_SVG = `
-            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo MTs Assalam Lemahsugih">
-                <defs>
-                    <linearGradient id="bgBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d47a1"/><stop offset="100%" stop-color="#0a2e73"/></linearGradient>
-                    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe57f"/><stop offset="100%" stop-color="#d4af37"/></linearGradient>
-                </defs>
-                <polygon points="60,4 114,38 96,112 24,112 6,38" fill="url(#bgBlue)" stroke="url(#goldGrad)" stroke-width="4.5"/>
-                <polygon points="60,12 106,42 90,104 30,104 14,42" fill="none" stroke="#198754" stroke-width="2.5"/>
-                <polygon points="60,20 64,31 76,31 66,38 70,49 60,42 50,49 54,38 44,31 56,31" fill="url(#goldGrad)"/>
-                <path d="M32,74 Q46,66 60,74 Q74,66 88,74 L88,88 Q74,80 60,88 Q46,80 32,88 Z" fill="#ffffff" stroke="#0f5132" stroke-width="2"/>
-                <line x1="60" y1="74" x2="60" y2="88" stroke="#0f5132" stroke-width="2"/>
-                <path d="M44,68 C44,54 76,54 76,68 Z" fill="#198754" stroke="url(#goldGrad)" stroke-width="1.8"/>
-                <rect x="26" y="92" width="68" height="14" rx="4" fill="url(#goldGrad)"/>
-                <text x="60" y="102" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#0a3622" text-anchor="middle">MTs ASSALAM</text>
-            </svg>`;
-        const DEFAULT_GATE_SVG = `
-            <svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi Gedung MTs Assalam Lemahsugih">
-                <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cbe8f6"/><stop offset="100%" stop-color="#eaf6ee"/></linearGradient></defs>
-                <rect width="360" height="120" fill="url(#sky)"/>
-                <ellipse cx="60" cy="24" rx="22" ry="8" fill="#ffffff" opacity="0.8"/>
-                <ellipse cx="300" cy="22" rx="26" ry="9" fill="#ffffff" opacity="0.8"/>
-                <rect x="0" y="98" width="360" height="22" fill="#2e7d32"/>
-                <rect x="128" y="98" width="104" height="22" fill="#cfd8dc"/>
-                <rect x="20" y="54" width="320" height="46" fill="#f7f5e8" stroke="#1b5e20" stroke-width="1.5"/>
-                <polygon points="10,56 180,32 350,56" fill="#b84a39"/>
-                <rect x="40" y="64" width="22" height="20" rx="2" fill="#81c784" stroke="#1b5e20"/>
-                <rect x="74" y="64" width="22" height="20" rx="2" fill="#81c784" stroke="#1b5e20"/>
-                <rect x="264" y="64" width="22" height="20" rx="2" fill="#81c784" stroke="#1b5e20"/>
-                <rect x="298" y="64" width="22" height="20" rx="2" fill="#81c784" stroke="#1b5e20"/>
-                <circle cx="18" cy="70" r="16" fill="#388e3c"/>
-                <circle cx="342" cy="70" r="16" fill="#388e3c"/>
-                <rect x="112" y="28" width="16" height="72" fill="#198754" stroke="#0a3622" stroke-width="1.5"/>
-                <rect x="232" y="28" width="16" height="72" fill="#198754" stroke="#0a3622" stroke-width="1.5"/>
-                <rect x="108" y="26" width="144" height="30" rx="3" fill="#0f5132" stroke="#d4af37" stroke-width="2"/>
-                <text x="180" y="39" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#ffffff" text-anchor="middle">MTs ASSALAM</text>
-                <text x="180" y="51" font-family="Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#ffe082" text-anchor="middle">LEMAHSUGIH</text>
-                <line x1="138" y1="62" x2="138" y2="100" stroke="#37474f" stroke-width="2"/>
-                <line x1="152" y1="62" x2="152" y2="100" stroke="#37474f" stroke-width="2"/>
-                <line x1="208" y1="62" x2="208" y2="100" stroke="#37474f" stroke-width="2"/>
-                <line x1="222" y1="62" x2="222" y2="100" stroke="#37474f" stroke-width="2"/>
-                <rect x="128" y="60" width="104" height="4" fill="#37474f"/>
-            </svg>`;
-        let toastTimer = null;
-        function showToast(message) {
-            const toast = document.getElementById("toast");
-            toast.textContent = message;
-            toast.classList.add("show");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => { toast.classList.remove("show"); }, 2800);
-        }
-        function escapeHtml(str) {
-            return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-        }
-        function getTanggalHariIni() {
-            const bulan = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-            const now = new Date();
-            return `${now.getDate()} ${bulan[now.getMonth()]} ${now.getFullYear()}`;
-        }
-        function getLogoMarkup() {
-            try { const saved = localStorage.getItem(STORAGE_LOGO); if (saved) return `<img src="${saved}" alt="Logo MTs Assalam Lemahsugih">`; } catch (err) {}
-            return DEFAULT_LOGO_SVG;
-        }
-        function getGateMarkup() {
-            try { const saved = localStorage.getItem(STORAGE_GATE); if (saved) return `<img src="${saved}" alt="Foto Gedung MTs Assalam Lemahsugih">`; } catch (err) {}
-            return DEFAULT_GATE_SVG;
-        }
-        function renderHeaderImages() {
-            document.getElementById("headerLogoBox").innerHTML = getLogoMarkup();
-            document.getElementById("headerGateBox").innerHTML = getGateMarkup() + `<span class="gate-hint">Klik untuk ganti foto gedung</span>`;
-        }
-        // ✅ AMBIL DATA FORM - FASE & KELAS DIPISAH
-        function getFormData() {
-            const namaMadrasah = document.getElementById("namaMadrasah").value.trim() || "MTs Assalam Lemahsugih";
-            const namaGuru = document.getElementById("namaGuru").value.trim() || "........................................";
-            const nipGuru = document.getElementById("nipGuru").value.trim();
-            const namaKepala = document.getElementById("namaKepala").value.trim() || "........................................";
-            const nipKepala = document.getElementById("nipKepala").value.trim();
-            const mataPelajaran = document.getElementById("mataPelajaran").value.trim() || "Mata Pelajaran";
-            const fase = document.getElementById("fase").value;
-            const kelas = document.getElementById("kelas").value;
-            const tahunAjaran = document.getElementById("tahunAjaran").value.trim() || "2026/2027";
-            const semester = document.getElementById("semester").value;
-            const alokasiWaktu = document.getElementById("alokasiWaktu").value.trim() || "2 JP x 40 Menit";
-            const materiPokok = document.getElementById("materiPokok").value.trim() || "Materi Pokok Pembelajaran";
-            const kbcList = Array.from(document.querySelectorAll('input[name="kbc"]:checked')).map(el => el.value);
-            const dlList = Array.from(document.querySelectorAll('input[name="dl"]:checked')).map(el => el.value);
-            return {
-                namaMadrasah, namaGuru, nipGuru, namaKepala, nipKepala, mataPelajaran,
-                fase, kelas, tahunAjaran, semester, alokasiWaktu, materiPokok,
-                kbcText: kbcList.length ? kbcList.join(", ") : "Cinta kepada Allah, Diri Sendiri, Sesama, Lingkungan",
-                dlText: dlList.length ? dlList.join(", ") : "Keimanan & Ketakwaan, Penalaran Kritis, Kreativitas, Kolaborasi"
-            };
-        }
-        function generateDokumen() {
-            const d = getFormData();
-            const tanggal = getTanggalHariIni();
-            const logoHtml = getLogoMarkup();
-            const html = `
-                <div class="doc-kop">
-                    <div class="doc-kop-logo">${logoHtml}</div>
-                    <div class="doc-kop-text">
-                        <div class="instansi">Lembaga Pendidikan Madrasah</div>
-                        <div class="madrasah-name">${escapeHtml(d.namaMadrasah)}</div>
-                        <div class="judul-dokumen">MODUL AJAR / RPP<br>KURIKULUM BERBASIS CINTA (KBC) &amp; DEEP LEARNING</div>
-                    </div>
-                </div>
-                <div class="doc-section-title">I. Identitas &amp; Informasi Umum</div>
-                <table class="doc-table info-table">
-                    <tr><td>Nama Madrasah</td><td>${escapeHtml(d.namaMadrasah)}</td></tr>
-                    <tr><td>Nama Penyusun / Guru</td><td>${escapeHtml(d.namaGuru)}${d.nipGuru ? " (NIP: " + escapeHtml(d.nipGuru) + ")" : ""}</td></tr>
-                    <tr><td>Mata Pelajaran</td><td>${escapeHtml(d.mataPelajaran)}</td></tr>
-                    <tr><td>Fase</td><td>${escapeHtml(d.fase)}</td></tr>
-                    <tr><td>Kelas</td><td>${escapeHtml(d.kelas)}</td></tr>
-                    <tr><td>Tahun Ajaran / Semester</td><td>${escapeHtml(d.tahunAjaran)} / ${escapeHtml(d.semester)}</td></tr>
-                    <tr><td>Alokasi Waktu</td><td>${escapeHtml(d.alokasiWaktu)}</td></tr>
-                    <tr><td>Materi Pokok / Topik</td><td><strong>${escapeHtml(d.materiPokok)}</strong></td></tr>
-                    <tr><td>Pilar Cinta (KBC)</td><td>${escapeHtml(d.kbcText)}</td></tr>
-                    <tr><td>Dimensi Profil Lulusan</td><td>${escapeHtml(d.dlText)}</td></tr>
-                </table>
-                <div class="doc-section-title">II. Desain Pembelajaran Deep Learning</div>
-                <div class="doc-subhead">A. Tujuan Pembelajaran (TP)</div>
-                <p>Melalui pendekatan <em>Deep Learning</em> (<em>Mindful, Meaningful, &amp; Joyful Learning</em>) yang terintegrasi dengan nilai <strong>Kurikulum Berbasis Cinta (KBC)</strong>, peserta didik mampu:</p>
-                <ol class="doc-list">
-                    <li>Memahami konsep dasar dan makna esensial dari <strong>${escapeHtml(d.materiPokok)}</strong> secara mendalam.</li>
-                    <li>Menganalisis penerapan materi <strong>${escapeHtml(d.materiPokok)}</strong> dalam kehidupan sehari-hari dengan penuh kesadaran dan tanggung jawab.</li>
-                    <li>Menunjukkan sikap empati, kolaboratif, serta mengamalkan nilai-nilai cinta (${escapeHtml(d.kbcText)}).</li>
-                </ol>
-                <div class="doc-subhead">B. Kemitraan &amp; Lingkungan Belajar</div>
-                <ul class="doc-list">
-                    <li><strong>Kemitraan:</strong> Kolaborasi antara guru, peserta didik, teman sebaya, dan orang tua/wali dalam penerapan karakter di rumah.</li>
-                    <li><strong>Lingkungan Belajar:</strong> Ruang kelas yang aman, inklusif, hangat, saling menghargai, serta mendukung eksplorasi aktif dan refleksi diri.</li>
-                </ul>
-                <div class="doc-subhead">C. Pemanfaatan Digital</div>
-                <p>Pemanfaatan media presentasi digital, video pembelajaran kontekstual, kuis interaktif, atau sumber belajar daring/luring yang relevan dengan <strong>${escapeHtml(d.materiPokok)}</strong>.</p>
-                <div class="doc-section-title">III. Langkah-Langkah Pembelajaran (Pengalaman Belajar Mendalam)</div>
-                <div class="doc-subhead">A. Pendahuluan — <em>Mindful</em> (Berkesadaran)</div>
-                <ol class="doc-list">
-                    <li>Guru membuka kelas dengan salam hangat, senyuman, dan doa bersama yang dipimpin oleh peserta didik.</li>
-                    <li><strong>Cek Kehadiran &amp; Emosi:</strong> Guru menanyakan kabar dan perasaan siswa agar siap belajar dengan penuh kesadaran (<em>mindfulness</em>).</li>
-                    <li><strong>Apersepsi Bermakna:</strong> Mengaitkan pengalaman nyata peserta didik dengan nilai cinta (KBC) dan topik <strong>${escapeHtml(d.materiPokok)}</strong>, lalu menyampaikan tujuan pembelajaran.</li>
-                </ol>
-                <div class="doc-subhead">B. Kegiatan Inti — <em>Meaningful</em> (Bermakna) &amp; <em>Joyful</em> (Menggembirakan)</div>
-                <table class="doc-table">
-                    <thead><tr><th style="width: 24%;">Tahapan</th><th>Aktivitas Pembelajaran Mendalam</th></tr></thead>
-                    <tbody>
-                        <tr><td><strong>1. Memahami</strong><br><em>(Mindful &amp; Meaningful)</em></td><td>Peserta didik mengamati fenomena/studi kasus terkait <strong>${escapeHtml(d.materiPokok)}</strong>. Guru memfasilitasi pertanyaan pemantik, diskusi kelompok kecil, dan eksplorasi konsep secara mendalam agar siswa memahami <em>mengapa</em> materi ini penting bagi kehidupan.</td></tr>
-                        <tr><td><strong>2. Mengaplikasi</strong><br><em>(Meaningful &amp; Joyful)</em></td><td>Secara kolaboratif dan menyenangkan, peserta didik menyelesaikan tantangan/proyek pada LKPD tentang penerapan <strong>${escapeHtml(d.materiPokok)}</strong> dalam situasi nyata, kemudian mempresentasikan hasil karyanya dengan saling memberi apresiasi positif.</td></tr>
-                        <tr><td><strong>3. Merefleksi</strong><br><em>(Mindful &amp; Heart-Centered)</em></td><td>Peserta didik bersama guru merefleksikan apa yang telah dipelajari, perasaan selama belajar, serta bagaimana nilai <strong>${escapeHtml(d.kbcText)}</strong> dapat diterapkan mulai dari diri sendiri dan lingkungan sekitar.</td></tr>
-                    </tbody>
-                </table>
-                <div class="doc-subhead">C. Penutup</div>
-                <ol class="doc-list">
-                    <li>Peserta didik bersama guru menyimpulkan inti pembelajaran hari ini.</li>
-                    <li>Guru memberikan penguatan karakter Kurikulum Berbasis Cinta (KBC) dan umpan balik yang membangun.</li>
-                    <li>Menyampaikan rencana tindak lanjut/materi pertemuan berikutnya, ditutup dengan hamdalah dan doa bersama.</li>
-                </ol>
-                <div class="doc-section-title">IV. Asesmen Pembelajaran</div>
-                <table class="doc-table">
-                    <thead><tr><th style="width: 25%;">Jenis Asesmen</th><th style="width: 28%;">Teknik / Bentuk</th><th>Tujuan &amp; Fokus Pengamatan</th></tr></thead>
-                    <tbody>
-                        <tr><td><strong>Asesmen Awal (Diagnostik)</strong></td><td>Pertanyaan lisan / cek kesiapan singkat</td><td>Mengidentifikasi pengetahuan awal, minat, dan kesiapan emosional peserta didik.</td></tr>
-                        <tr><td><strong>Asesmen Proses (Formatif)</strong></td><td>Observasi diskusi, LKPD, penilaian teman sebaya</td><td>Memantau pemahaman konsep, keaktifan kolaborasi, serta sikap cinta (KBC).</td></tr>
-                        <tr><td><strong>Asesmen Akhir (Sumatif)</strong></td><td>Tes uraian singkat / unjuk kerja / proyek</td><td>Mengukur ketercapaian Tujuan Pembelajaran pada materi <strong>${escapeHtml(d.materiPokok)}</strong>.</td></tr>
-                    </tbody>
-                </table>
-                <div class="doc-section-title">V. Lampiran: LKPD &amp; Rubrik Penilaian</div>
-                <div class="doc-subhead">A. Lembar Kerja Peserta Didik (LKPD) Singkat — Berbasis Deep Learning</div>
-                <div class="doc-box">
-                    <p><strong>Topik:</strong> ${escapeHtml(d.materiPokok)} &nbsp;|&nbsp; <strong>Nama / Kelompok:</strong> .............................</p>
-                    <ol class="doc-list" style="margin-top:6px;">
-                        <li><strong>Eksplorasi (Memahami):</strong> Tuliskan 2 hal utama yang kalian pahami dari materi <em>${escapeHtml(d.materiPokok)}</em> dengan bahasa kalian sendiri!</li>
-                        <li><strong>Aksi Nyata (Mengaplikasi):</strong> Berikan 1 contoh nyata penerapan materi ini di rumah, madrasah, atau masyarakat yang mencerminkan nilai kasih sayang/cinta!</li>
-                        <li><strong>Refleksi Hati (Merefleksi):</strong> Sikap baik apa yang ingin kalian biasakan setelah mempelajari materi ini?</li>
-                    </ol>
-                </div>
-                <div class="doc-subhead">B. Rubrik Penilaian (4 Skala)</div>
-                <table class="doc-table">
-                    <thead><tr><th style="width: 20%;">Aspek</th><th style="width: 20%;">Sangat Baik (4)</th><th style="width: 20%;">Baik (3)</th><th style="width: 20%;">Cukup (2)</th><th style="width: 20%;">Perlu Bimbingan (1)</th></tr></thead>
-                    <tbody>
-                        <tr><td><strong>Pemahaman Konsep</strong></td><td>Menjelaskan konsep sangat akurat, mendalam, &amp; disertai contoh nyata.</td><td>Menjelaskan konsep dengan benar &amp; sesuai topik.</td><td>Memahami sebagian konsep, namun penjelasan belum lengkap.</td><td>Kesulitan memahami konsep dasar; butuh bimbingan intensif.</td></tr>
-                        <tr><td><strong>Kolaborasi &amp; Kreativitas</strong></td><td>Sangat aktif bekerja sama, menghargai teman, &amp; ide orisinal.</td><td>Aktif bekerja sama &amp; memberikan ide yang relevan.</td><td>Terlibat dalam kelompok namun masih pasif.</td><td>Kurang berpartisipasi dalam kerja kelompok.</td></tr>
-                        <tr><td><strong>Penerapan Nilai KBC</strong></td><td>Konsisten menunjukkan empati, santun, &amp; kepedulian tinggi.</td><td>Menunjukkan sikap santun &amp; peduli selama pembelajaran.</td><td>Mulai menunjukkan sikap positif namun perlu diingatkan.</td><td>Perlu pendampingan dalam pembiasaan sikap positif.</td></tr>
-                    </tbody>
-                </table>
-                <div class="doc-signature">
-                    <div class="sig-col">
-                        <div>Mengetahui,</div>
-                        <div>Kepala ${escapeHtml(d.namaMadrasah)}</div>
-                        <div class="sig-space"></div>
-                        <div class="sig-name">${escapeHtml(d.namaKepala)}</div>
-                        <div>${d.nipKepala ? "NIP. " + escapeHtml(d.nipKepala) : "NIP. -"}</div>
-                    </div>
-                    <div class="sig-col">
-                        <div>Lemahsugih, ${tanggal}</div>
-                        <div>Guru Mata Pelajaran</div>
-                        <div class="sig-space"></div>
-                        <div class="sig-name">${escapeHtml(d.namaGuru)}</div>
-                        <div>${d.nipGuru ? "NIP. " + escapeHtml(d.nipGuru) : "NIP. -"}</div>
-                    </div>
-                </div>
-                <div class="doc-footer-copy">Hak Cipta @khang popo &amp; AI Gemini</div>
-            `;
-            document.getElementById("paperA4").innerHTML = html;
-        }
-        function handleImageUpload(fileInputId, storageKey, label) {
-            const input = document.getElementById(fileInputId);
-            input.addEventListener("change", function (e) {
-                const file = e.target.files[0];
-                if (!file) return;
-                if (!file.type.startsWith("image/")) { showToast("Pilih file gambar (JPG/PNG/WebP)."); return; }
-                const reader = new FileReader();
-                reader.onload = function (ev) {
-                    try {
-                        localStorage.setItem(storageKey, ev.target.result);
-                        renderHeaderImages(); generateDokumen();
-                        showToast(`${label} berhasil disimpan permanen!`);
-                    } catch (err) { showToast(`Ukuran ${label} terlalu besar untuk disimpan. Coba kompres gambar.`); }
-                };
-                reader.readAsDataURL(file);
-                input.value = "";
-            });
-        }
-        document.getElementById("headerLogoBox").addEventListener("click", () => { document.getElementById("inputLogoFile").click(); });
-        document.getElementById("btnGantiLogo").addEventListener("click", () => { document.getElementById("inputLogoFile").click(); });
-        document.getElementById("headerGateBox").addEventListener("click", () => { document.getElementById("inputGateFile").click(); });
-        document.getElementById("btnGantiGedung").addEventListener("click", () => { document.getElementById("inputGateFile").click(); });
-        handleImageUpload("inputLogoFile", STORAGE_LOGO, "Logo");
-        handleImageUpload("inputGateFile", STORAGE_GATE, "Foto Gedung");
-        document.getElementById("btnResetGambar").addEventListener("click", () => {
-            try { localStorage.removeItem(STORAGE_LOGO); localStorage.removeItem(STORAGE_GATE); } catch (err) {}
-            renderHeaderImages(); generateDokumen(); showToast("Logo & foto gedung dikembalikan ke default.");
-        });
-        document.getElementById("modulForm").addEventListener("submit", function (e) {
-            e.preventDefault(); generateDokumen(); showToast("Modul Ajar berhasil digenerate!");
-        });
-        document.getElementById("btnPrintPdf").addEventListener("click", function () { window.print(); });
-        document.getElementById("btnDownloadWord").addEventListener("click", function () {
-            const d = getFormData();
-            const content = document.getElementById("paperA4").innerHTML;
-            const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset="utf-8"><title>Modul Ajar ${escapeHtml(d.mataPelajaran)}</title><style>body{font-family:"Times New Roman",serif;font-size:11pt;line-height:1.45}.doc-kop{border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;text-align:center}.doc-kop-logo{display:none}.madrasah-name{font-size:14pt;font-weight:bold;color:#0f5132}.doc-section-title{font-weight:bold;background:#e9f5ee;padding:4px 8px;margin:12px 0 6px;border-left:4px solid #0f5132}table{width:100%;border-collapse:collapse;margin:6px 0}th,td{border:1px solid #333;padding:5px 8px;vertical-align:top}th{background:#eef5f0}.doc-signature{width:100%;margin-top:24px}.doc-footer-copy{text-align:center;font-size:9pt;color:#555;margin-top:20px}</style></head><body>${content}</body></html>`;
-            const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            const safeName = d.materiPokok.replace(/[^a-zA-Z0-9]+/g, "_").slice(0, 35) || "Modul_Ajar";
-            a.href = url; a.download = `Modul_KBC_${safeName}.doc`;
-            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-            showToast("File Word (.doc) berhasil diunduh!");
-        });
-        document.getElementById("btnCopyPrompt").addEventListener("click", function () {
-            const d = getFormData();
-            const promptText = `Buatkan pengembangan lengkap Modul Ajar / RPP berbasis Kurikulum Berbasis Cinta (KBC) dan Deep Learning (Mindful, Meaningful, Joyful Learning) dengan data berikut:
-- Nama Madrasah: ${d.namaMadrasah}
-- Nama Guru: ${d.namaGuru}
-- Kepala Madrasah: ${d.namaKepala}
-- Mata Pelajaran: ${d.mataPelajaran}
-- Fase: ${d.fase}
-- Kelas: ${d.kelas}
-- Tahun Ajaran / Semester: ${d.tahunAjaran} / ${d.semester}
-- Alokasi Waktu: ${d.alokasiWaktu}
-- Materi Pokok: ${d.materiPokok}
-- Pilar Cinta (KBC): ${d.kbcText}
-- Dimensi Profil Lulusan Deep Learning: ${d.dlText}
-Sertakan: Tujuan Pembelajaran spesifik, Pertanyaan Pemantik, Langkah Kegiatan (Memahami, Mengaplikasi, Merefleksi), Asesmen Diagnostik/Formatif/Sumatif, 5 soal LKPD aplikatif, dan Rubrik Penilaian 4 skala.`;
-            const ta = document.createElement("textarea");
-            ta.value = promptText; ta.style.position = "fixed"; ta.style.opacity = "0";
-            document.body.appendChild(ta); ta.select();
-            try { document.execCommand("copy"); showToast("Prompt AI siap pakai berhasil disalin!"); } catch (err) { showToast("Gagal menyalin prompt."); }
-            document.body.removeChild(ta);
-        });
-        window.addEventListener("DOMContentLoaded", function () { renderHeaderImages(); generateDokumen(); });
-    </script>
+<div class="form-group"><label>🌟 Contoh Nyata (Otomatis dari Uraian)</label><textarea id="contohNyata" class="auto-field" placeholder="Akan terisi otomatis..."></textarea><button type="button" class="btn-auto" id="btnAutoContoh">✨ Buat Ulang Otomatis</button></div>
+
+<div class="form-group"><label>❓ Pertanyaan Pemantik (Otomatis dari Uraian)</label><textarea id="pertanyaanPemantik" class="auto-field" placeholder="Akan terisi otomatis..."></textarea><button type="button" class="btn-auto" id="btnAutoTanya">✨ Buat Ulang Otomatis</button></div>
+
+<div class="checkbox-card"><div class="checkbox-card-title">💚 Pilar Cinta (KBC)</div><div class="checkbox-grid">
+<label class="checkbox-item"><input type="checkbox" name="kbc" value="Cinta kepada Allah/Tuhan" checked><span>Cinta kepada Allah/Tuhan</span></label>
+<label class="checkbox-item"><input type="checkbox" name="kbc" value="Cinta kepada Diri Sendiri" checked><span>Cinta kepada Diri Sendiri</span></label>
+<label class="checkbox-item"><input type="checkbox" name="kbc" value="Cinta kepada Sesama" checked><span>Cinta kepada Sesama</span></label>
+<label class="checkbox-item"><input type="checkbox" name="kbc" value="Cinta kepada Lingkungan" checked><span>Cinta kepada Lingkungan</span></label>
+<label class="checkbox-item"><input type="checkbox" name="kbc" value="Cinta kepada Tanah Air/Bangsa"><span>Cinta kepada Tanah Air/Bangsa</span></label></div></div>
+<div class="checkbox-card"><div class="checkbox-card-title">🧠 Dimensi Profil Lulusan (Deep Learning)</div><div class="checkbox-grid">
+<label class="checkbox-item"><input type="checkbox" name="dl" value="Keimanan & Ketakwaan" checked><span>Keimanan & Ketakwaan</span></label>
+<label class="checkbox-item"><input type="checkbox" name="dl" value="Kewargaan"><span>Kewargaan</span></label>
+<label class="checkbox-item"><input type="checkbox" name="dl" value="Penalaran Kritis" checked><span>Penalaran Kritis</span></label>
+<label class="checkbox-item"><input type="checkbox" name="dl" value="Kreativitas" checked><span>Kreativitas</span></label>
+<label class="checkbox-item"><input type="checkbox" name="dl" value="Kolaborasi" checked><span>Kolaborasi</span></label>
+<label class="checkbox-item"><input type="checkbox" name="dl" value="Kemandirian"><span>Kemandirian</span></label>
+<label class="checkbox-item"><input type="checkbox" name="dl" value="Kesehatan"><span>Kesehatan</span></label>
+<label class="checkbox-item"><input type="checkbox" name="dl" value="Komunikasi"><span>Komunikasi</span></label></div></div>
+<div class="action-buttons"><button type="submit" class="btn btn-primary">⚡ Generate Modul Ajar</button><div class="action-row-3"><button type="button" class="btn btn-print" id="btnPrintPdf">🖨️ Cetak / PDF</button><button type="button" class="btn btn-word" id="btnDownloadWord">📄 Download .doc</button><button type="button" class="btn btn-prompt" id="btnCopyPrompt">📋 Salin Prompt AI</button></div></div>
+</form></section>
+<section class="panel preview-panel"><div class="panel-header preview-panel-header"><span>📄 PRATINJAU DOKUMEN MODUL AJAR</span><span class="badge">Klik Teks untuk Edit Langsung</span></div><div class="preview-scroll"><article id="paperA4" class="paper-a4" contenteditable="true" spellcheck="false"></article></div></section>
+</main>
+<div id="toast" class="toast">Berhasil!</div>
+<script>
+const STORAGE_LOGO="mts_assalam_logo_v2";const STORAGE_GATE="mts_assalam_gate_v2";
+const DEFAULT_LOGO_SVG=`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bgBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d47a1"/><stop offset="100%" stop-color="#0a2e73"/></linearGradient><linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe57f"/><stop offset="100%" stop-color="#d4af37"/></linearGradient></defs><polygon points="60,4 114,38 96,112 24,112 6,38" fill="url(#bgBlue)" stroke="url(#goldGrad)" stroke-width="4.5"/><polygon points="60,20 64,31 76,31 66,38 70,49 60,42 50,49 54,38 44,31 56,31" fill="url(#goldGrad)"/><path d="M32,74 Q46,66 60,74 Q74,66 88,74 L88,88 Q74,80 60,88 Q46,80 32,88 Z" fill="#fff" stroke="#0f5132" stroke-width="2"/><rect x="26" y="92" width="68" height="14" rx="4" fill="url(#goldGrad)"/><text x="60" y="102" font-family="Arial" font-size="8.5" font-weight="bold" fill="#0a3622" text-anchor="middle">MTs ASSALAM</text></svg>`;
+const DEFAULT_GATE_SVG=`<svg viewBox="0 0 360 120" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="120" fill="#eaf6ee"/><rect x="0" y="98" width="360" height="22" fill="#2e7d32"/><rect x="20" y="54" width="320" height="46" fill="#f7f5e8" stroke="#1b5e20"/><polygon points="10,56 180,32 350,56" fill="#b84a39"/><rect x="112" y="28" width="16" height="72" fill="#198754"/><rect x="232" y="28" width="16" height="72" fill="#198754"/><rect x="108" y="26" width="144" height="30" rx="3" fill="#0f5132" stroke="#d4af37" stroke-width="2"/><text x="180" y="39" font-family="Arial" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">MTs ASSALAM</text><text x="180" y="51" font-family="Arial" font-size="7.5" font-weight="bold" fill="#ffe082" text-anchor="middle">LEMAHSUGIH</text></svg>`;
+let toastTimer=null;function showToast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2800)}
+function escapeHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function getTanggalHariIni(){const b=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];const n=new Date();return `${n.getDate()} ${b[n.getMonth()]} ${n.getFullYear()}`}
+function getLogoMarkup(){try{const s=localStorage.getItem(STORAGE_LOGO);if(s)return `<img src="${s}" alt="Logo">`}catch(e){}return DEFAULT_LOGO_SVG}
+function getGateMarkup(){try{const s=localStorage.getItem(STORAGE_GATE);if(s)return `<img src="${s}" alt="Foto Gedung">`}catch(e){}return DEFAULT_GATE_SVG}
+function renderHeaderImages(){document.getElementById("headerLogoBox").innerHTML=getLogoMarkup();document.getElementById("headerGateBox").innerHTML=getGateMarkup()+`<span class="gate-hint">Klik untuk ganti foto gedung</span>`}
+
+/* ✅ OTOMATIS: CONTOH & PERTANYAAN DARI URAIAN MATERI */
+function autoGenerateFromUraian(force){
+  const materi=document.getElementById("materiPokok").value.trim()||"materi ini";
+  const uraian=document.getElementById("uraianMateri").value.trim();
+  if(uraian.length<20) return;
+  const u=uraian.toLowerCase();
+  const contohEl=document.getElementById("contohNyata");
+  const tanyaEl=document.getElementById("pertanyaanPemantik");
+  let contoh="", tanya="";
+
+  // Deteksi kata kunci di uraian -> contoh & pertanyaan jadi nyambung
+  if(u.includes("zakat")){
+    contoh=`Siswa mengumpulkan zakat fitrah berupa beras di madrasah, lalu bersama guru membagikannya kepada tetangga yang kurang mampu menjelang Idul Fitri, sebagai wujud nyata dari ${materi}.`;
+    tanya=`Apa yang akan terjadi di kampung kita jika tidak ada seorang pun yang mau menunaikan ${materi}? Bagaimana perasaanmu jika menjadi orang yang menerima zakat tersebut?`;
+  } else if(u.includes("sholat")||u.includes("shalat")||u.includes("salat")){
+    contoh=`Siswa membiasakan ${materi} tepat waktu di mushola madrasah, mengajak teman yang masih bermain untuk ikut berjamaah, dan menjaga kekhusyukan dari awal sampai salam.`;
+    tanya=`Mengapa ${materi} harus kita kerjakan dengan penuh kesadaran, bukan hanya sekadar gerakan? Apa perubahan yang kamu rasakan setelah rutin melaksanakannya?`;
+  } else if(u.includes("puasa")||u.includes("ramadan")||u.includes("ramadhan")){
+    contoh=`Siswa mempraktikkan ${materi} dengan menahan diri dari makan, minum, dan berkata kasar, lalu berbagi takjil kepada teman dan tetangga saat berbuka.`;
+    tanya=`Apa hikmah terbesar dari ${materi} selain menahan lapar dan haus? Bagaimana cara kita melatih diri agar tetap sabar saat berpuasa?`;
+  } else if(u.includes("asmaul")||u.includes("al-")||u.includes("allah")||u.includes("asma")){
+    contoh=`Siswa meneladani makna ${materi} dalam kehidupan sehari-hari, misalnya bersikap jujur, penyayang, dan suka menolong, karena Allah memiliki sifat tersebut. Siswa membuat poster tentang ${materi} dan mempresentasikannya di depan kelas.`;
+    tanya=`Jika Allah memiliki sifat ${materi}, sikap baik apa yang harus kita contoh dari sifat tersebut dalam bergaul dengan teman?`;
+  } else if(u.includes("akhlak")||u.includes("sopan")||u.includes("jujur")||u.includes("toleransi")||u.includes("hormat")){
+    contoh=`Siswa mempraktikkan ${materi} di madrasah, misalnya berkata jujur saat ujian, meminta maaf jika salah, dan menghormati guru serta teman yang berbeda pendapat.`;
+    tanya=`Pernahkah kamu melihat teman yang mengamalkan ${materi} di kehidupan nyata? Ceritakan apa yang dia lakukan dan apa yang kamu rasakan saat melihatnya!`;
+  } else if(u.includes("lingkungan")||u.includes("sampah")||u.includes("kebersihan")||u.includes("menanam")||u.includes("pohon")){
+    contoh=`Siswa melakukan aksi nyata ${materi} di lingkungan madrasah, misalnya memilah sampah, menanam pohon, dan membersihkan kelas bersama tanpa disuruh.`;
+    tanya=`Apa yang akan terjadi pada madrasah kita jika semua siswa tidak peduli dengan ${materi}? Apa aksi kecil yang bisa kamu mulai hari ini?`;
+  } else {
+    // Generic tapi tetap nyambung ke uraian, ambil kalimat pertama uraian
+    const kalimatPertama=uraian.split(".")[0];
+    contoh=`Siswa menerapkan ${materi} dalam kehidupan sehari-hari di rumah, madrasah, dan masyarakat. Misalnya: ${kalimatPertama.toLowerCase()} diwujudkan dalam bentuk aksi nyata, seperti membantu teman, berbagi, dan membiasakan sikap baik yang sesuai dengan materi tersebut.`;
+    tanya=`Mengapa ${materi} penting untuk kehidupan kita? Apa yang akan terjadi jika kita tidak mengamalkan ${materi} dalam kehidupan sehari-hari? Dan sikap baik apa yang bisa kamu mulai dari dirimu sendiri hari ini?`;
+  }
+
+  // Isi otomatis hanya jika kolom masih kosong ATAU tombol "Buat Ulang" dipencet
+  if(force || !contohEl.value.trim()) contohEl.value=contoh;
+  if(force || !tanyaEl.value.trim()) tanyaEl.value=tanya;
+}
+
+function getFormData(){
+  const v=id=>document.getElementById(id).value.trim();
+  const namaMadrasah=v("namaMadrasah")||"MTs Assalam Lemahsugih";
+  const namaGuru=v("namaGuru")||"........................................";
+  const nipGuru=v("nipGuru");const namaKepala=v("namaKepala")||"........................................";const nipKepala=v("nipKepala");
+  const mataPelajaran=v("mataPelajaran")||"Mata Pelajaran";const fase=document.getElementById("fase").value;const kelas=document.getElementById("kelas").value;
+  const tahunAjaran=v("tahunAjaran")||"2026/2027";const semester=document.getElementById("semester").value;const alokasiWaktu=v("alokasiWaktu")||"2 JP x 40 Menit";
+  const materiPokok=v("materiPokok")||"Materi Pokok Pembelajaran";
+  const uraianMateri=v("uraianMateri")||"Belum diisi uraian materi.";
+  const contohNyata=v("contohNyata")||"Penerapan materi ini dalam kehidupan sehari-hari.";
+  const pertanyaanPemantik=v("pertanyaanPemantik")||`Mengapa materi ${materiPokok} penting untuk kehidupan kita?`;
+  const kbcList=Array.from(document.querySelectorAll('input[name="kbc"]:checked')).map(e=>e.value);
+  const dlList=Array.from(document.querySelectorAll('input[name="dl"]:checked')).map(e=>e.value);
+  return{namaMadrasah,namaGuru,nipGuru,namaKepala,nipKepala,mataPelajaran,fase,kelas,tahunAjaran,semester,alokasiWaktu,materiPokok,uraianMateri,contohNyata,pertanyaanPemantik,kbcText:kbcList.length?kbcList.join(", "):"Cinta kepada Allah, Diri Sendiri, Sesama, Lingkungan",dlText:dlList.length?dlList.join(", "):"Keimanan & Ketakwaan, Penalaran Kritis, Kreativitas, Kolaborasi"}
+}
+function generateDokumen(){
+  const d=getFormData();const tanggal=getTanggalHariIni();const logoHtml=getLogoMarkup();
+  const html=`
+  <div class="doc-kop"><div class="doc-kop-logo">${logoHtml}</div><div class="doc-kop-text"><div class="instansi">Lembaga Pendidikan Madrasah</div><div class="madrasah-name">${escapeHtml(d.namaMadrasah)}</div><div class="judul-dokumen">MODUL AJAR / RPP<br>KURIKULUM BERBASIS CINTA (KBC) &amp; DEEP LEARNING</div></div></div>
+  <div class="doc-section-title">I. Identitas &amp; Informasi Umum</div>
+  <table class="doc-table info-table"><tr><td>Nama Madrasah</td><td>${escapeHtml(d.namaMadrasah)}</td></tr><tr><td>Nama Penyusun / Guru</td><td>${escapeHtml(d.namaGuru)}${d.nipGuru?" (NIP: "+escapeHtml(d.nipGuru)+")":""}</td></tr><tr><td>Mata Pelajaran</td><td>${escapeHtml(d.mataPelajaran)}</td></tr><tr><td>Fase</td><td>${escapeHtml(d.fase)}</td></tr><tr><td>Kelas</td><td>${escapeHtml(d.kelas)}</td></tr><tr><td>Tahun Ajaran / Semester</td><td>${escapeHtml(d.tahunAjaran)} / ${escapeHtml(d.semester)}</td></tr><tr><td>Alokasi Waktu</td><td>${escapeHtml(d.alokasiWaktu)}</td></tr><tr><td>Materi Pokok / Topik</td><td><strong>${escapeHtml(d.materiPokok)}</strong></td></tr><tr><td>Pilar Cinta (KBC)</td><td>${escapeHtml(d.kbcText)}</td></tr><tr><td>Dimensi Profil Lulusan</td><td>${escapeHtml(d.dlText)}</td></tr></table>
+  <div class="doc-section-title">II. Desain Pembelajaran Deep Learning</div>
+  <div class="doc-subhead">A. Tujuan Pembelajaran (TP)</div>
+  <p>Melalui pendekatan <em>Deep Learning</em> (<em>Mindful, Meaningful, &amp; Joyful Learning</em>) yang terintegrasi dengan nilai <strong>KBC</strong>, peserta didik mampu:</p>
+  <ol class="doc-list"><li>Memahami konsep dasar dan makna esensial dari <strong>${escapeHtml(d.materiPokok)}</strong> secara mendalam.</li><li>Menganalisis penerapan materi <strong>${escapeHtml(d.materiPokok)}</strong> dalam kehidupan sehari-hari dengan penuh kesadaran dan tanggung jawab.</li><li>Menunjukkan sikap empati, kolaboratif, serta mengamalkan nilai-nilai cinta (${escapeHtml(d.kbcText)}).</li></ol>
+  <div class="doc-subhead">B. Uraian Materi Pembelajaran</div><div class="doc-box"><p>${escapeHtml(d.uraianMateri)}</p></div>
+  <div class="doc-subhead">C. Pertanyaan Pemantik</div><div class="doc-box"><p><em>"${escapeHtml(d.pertanyaanPemantik)}"</em></p></div>
+  <div class="doc-subhead">D. Kemitraan &amp; Lingkungan Belajar</div><ul class="doc-list"><li><strong>Kemitraan:</strong> Kolaborasi guru, peserta didik, teman sebaya, dan orang tua/wali.</li><li><strong>Lingkungan Belajar:</strong> Ruang kelas yang aman, inklusif, hangat, saling menghargai, mendukung eksplorasi aktif dan refleksi diri.</li></ul>
+  <div class="doc-section-title">III. Langkah-Langkah Pembelajaran</div>
+  <div class="doc-subhead">A. Pendahuluan — <em>Mindful</em></div><ol class="doc-list"><li>Guru membuka kelas dengan salam hangat, senyuman, dan doa bersama.</li><li><strong>Cek Kehadiran &amp; Emosi:</strong> Menanyakan kabar dan perasaan siswa agar siap belajar dengan penuh kesadaran.</li><li><strong>Apersepsi Bermakna:</strong> Guru mengajukan pertanyaan pemantik: <em>"${escapeHtml(d.pertanyaanPemantik)}"</em> lalu menyampaikan tujuan pembelajaran.</li></ol>
+  <div class="doc-subhead">B. Kegiatan Inti — <em>Meaningful &amp; Joyful</em></div>
+  <table class="doc-table"><thead><tr><th style="width:24%">Tahapan</th><th>Aktivitas Pembelajaran Mendalam</th></tr></thead><tbody>
+  <tr><td><strong>1. Memahami</strong></td><td>Peserta didik mengamati dan mendiskusikan uraian materi: <strong>${escapeHtml(d.uraianMateri)}</strong>. Guru memfasilitasi diskusi kelompok kecil agar siswa memahami <em>mengapa</em> materi ini penting.</td></tr>
+  <tr><td><strong>2. Mengaplikasi</strong></td><td>Secara kolaboratif, peserta didik menyelesaikan tantangan/proyek LKPD tentang penerapan nyata: <strong>${escapeHtml(d.contohNyata)}</strong>, kemudian mempresentasikan hasil karyanya dengan saling memberi apresiasi positif.</td></tr>
+  <tr><td><strong>3. Merefleksi</strong></td><td>Peserta didik bersama guru merefleksikan apa yang telah dipelajari, perasaan selama belajar, serta bagaimana nilai <strong>${escapeHtml(d.kbcText)}</strong> dapat diterapkan mulai dari diri sendiri dan lingkungan sekitar.</td></tr>
+  </tbody></table>
+  <div class="doc-subhead">C. Penutup</div><ol class="doc-list"><li>Peserta didik bersama guru menyimpulkan inti pembelajaran hari ini.</li><li>Guru memberikan penguatan karakter KBC dan umpan balik yang membangun.</li><li>Menyampaikan rencana tindak lanjut, ditutup dengan hamdalah dan doa bersama.</li></ol>
+  <div class="doc-section-title">IV. Asesmen Pembelajaran</div>
+  <table class="doc-table"><thead><tr><th style="width:25%">Jenis Asesmen</th><th style="width:28%">Teknik / Bentuk</th><th>Tujuan &amp; Fokus Pengamatan</th></tr></thead><tbody>
+  <tr><td><strong>Asesmen Awal (Diagnostik)</strong></td><td>Pertanyaan lisan / cek kesiapan singkat</td><td>Mengidentifikasi pengetahuan awal, minat, dan kesiapan emosional peserta didik.</td></tr>
+  <tr><td><strong>Asesmen Proses (Formatif)</strong></td><td>Observasi diskusi, LKPD, penilaian teman sebaya</td><td>Memantau pemahaman konsep, keaktifan kolaborasi, serta sikap cinta (KBC).</td></tr>
+  <tr><td><strong>Asesmen Akhir (Sumatif)</strong></td><td>Tes uraian singkat / unjuk kerja / proyek</td><td>Mengukur ketercapaian Tujuan Pembelajaran pada materi <strong>${escapeHtml(d.materiPokok)}</strong>.</td></tr>
+  </tbody></table>
+  <div class="doc-section-title">V. Lampiran: LKPD &amp; Rubrik Penilaian</div>
+  <div class="doc-subhead">A. Lembar Kerja Peserta Didik (LKPD) — Berbasis Deep Learning</div>
+  <div class="doc-box"><p><strong>Topik:</strong> ${escapeHtml(d.materiPokok)} &nbsp;|&nbsp; <strong>Nama / Kelompok:</strong> .............................</p>
+  <ol class="doc-list" style="margin-top:6px;"><li><strong>Eksplorasi (Memahami):</strong> Tuliskan 2 hal utama yang kalian pahami dari materi <em>${escapeHtml(d.materiPokok)}</em> dengan bahasa kalian sendiri! <br><em>Petunjuk: ${escapeHtml(d.uraianMateri)}</em></li><li><strong>Aksi Nyata (Mengaplikasi):</strong> Berikan 1 contoh nyata penerapan materi ini di rumah, madrasah, atau masyarakat! <br><em>Contoh dari guru: ${escapeHtml(d.contohNyata)}</em></li><li><strong>Refleksi Hati (Merefleksi):</strong> Sikap baik apa yang ingin kalian biasakan setelah mempelajari materi ini?</li><li><strong>Studi Kasus:</strong> Jika temanmu belum memahami materi ini, apa yang akan kamu lakukan untuk membantunya dengan penuh cinta?</li><li><strong>Kreasi:</strong> Buatlah poster / kalimat ajakan / video singkat tentang <em>${escapeHtml(d.materiPokok)}</em> untuk mengajak teman berbuat baik!</li></ol></div>
+  <div class="doc-subhead">B. Rubrik Penilaian (4 Skala)</div>
+  <table class="doc-table"><thead><tr><th style="width:20%">Aspek</th><th style="width:20%">Sangat Baik (4)</th><th style="width:20%">Baik (3)</th><th style="width:20%">Cukup (2)</th><th style="width:20%">Perlu Bimbingan (1)</th></tr></thead><tbody>
+  <tr><td><strong>Pemahaman Konsep</strong></td><td>Menjelaskan konsep sangat akurat, mendalam, &amp; disertai contoh nyata.</td><td>Menjelaskan konsep dengan benar &amp; sesuai topik.</td><td>Memahami sebagian konsep, namun penjelasan belum lengkap.</td><td>Kesulitan memahami konsep dasar; butuh bimbingan intensif.</td></tr>
+  <tr><td><strong>Kolaborasi &amp; Kreativitas</strong></td><td>Sangat aktif bekerja sama, menghargai teman, &amp; ide orisinal.</td><td>Aktif bekerja sama &amp; memberikan ide yang relevan.</td><td>Terlibat dalam kelompok namun masih pasif.</td><td>Kurang berpartisipasi dalam kerja kelompok.</td></tr>
+  <tr><td><strong>Penerapan Nilai KBC</strong></td><td>Konsisten menunjukkan empati, santun, &amp; kepedulian tinggi.</td><td>Menunjukkan sikap santun &amp; peduli selama pembelajaran.</td><td>Mulai menunjukkan sikap positif namun perlu diingatkan.</td><td>Perlu pendampingan dalam pembiasaan sikap positif.</td></tr>
+  </tbody></table>
+  <div class="doc-signature"><div class="sig-col"><div>Mengetahui,</div><div>Kepala ${escapeHtml(d.namaMadrasah)}</div><div class="sig-space"></div><div class="sig-name">${escapeHtml(d.namaKepala)}</div><div>${d.nipKepala?"NIP. "+escapeHtml(d.nipKepala):"NIP. -"}</div></div><div class="sig-col"><div>Lemahsugih, ${tanggal}</div><div>Guru Mata Pelajaran</div><div class="sig-space"></div><div class="sig-name">${escapeHtml(d.namaGuru)}</div><div>${d.nipGuru?"NIP. "+escapeHtml(d.nipGuru):"NIP. -"}</div></div></div>
+  <div class="doc-footer-copy">Hak Cipta @khang popo &amp; AI Gemini</div>`;
+  document.getElementById("paperA4").innerHTML=html;
+}
+function handleImageUpload(id,key,label){const input=document.getElementById(id);input.addEventListener("change",function(e){const f=e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){showToast("Pilih file gambar.");return}const r=new FileReader();r.onload=function(ev){try{localStorage.setItem(key,ev.target.result);renderHeaderImages();generateDokumen();showToast(`${label} berhasil disimpan!`)}catch(err){showToast(`Ukuran ${label} terlalu besar.`)} };r.readAsDataURL(f);input.value=""})}
+document.getElementById("headerLogoBox").addEventListener("click",()=>document.getElementById("inputLogoFile").click());
+document.getElementById("btnGantiLogo").addEventListener("click",()=>document.getElementById("inputLogoFile").click());
+document.getElementById("headerGateBox").addEventListener("click",()=>document.getElementById("inputGateFile").click());
+document.getElementById("btnGantiGedung").addEventListener("click",()=>document.getElementById("inputGateFile").click());
+handleImageUpload("inputLogoFile",STORAGE_LOGO,"Logo");handleImageUpload("inputGateFile",STORAGE_GATE,"Foto Gedung");
+document.getElementById("btnResetGambar").addEventListener("click",()=>{try{localStorage.removeItem(STORAGE_LOGO);localStorage.removeItem(STORAGE_GATE)}catch(e){}renderHeaderImages();generateDokumen();showToast("Logo & foto gedung dikembalikan ke default.")});
+document.getElementById("modulForm").addEventListener("submit",e=>{e.preventDefault();autoGenerateFromUraian(true);generateDokumen();showToast("Modul Ajar berhasil digenerate!")});
+document.getElementById("btnPrintPdf").addEventListener("click",()=>window.print());
+document.getElementById("btnDownloadWord").addEventListener("click",function(){const d=getFormData();const content=document.getElementById("paperA4").innerHTML;const docHtml=`<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset="utf-8"><title>Modul Ajar ${escapeHtml(d.mataPelajaran)}</title><style>body{font-family:"Times New Roman",serif;font-size:11pt;line-height:1.45}.doc-kop{border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:12px;text-align:center}.doc-kop-logo{display:none}.madrasah-name{font-size:14pt;font-weight:bold;color:#0f5132}.doc-section-title{font-weight:bold;background:#e9f5ee;padding:4px 8px;margin:12px 0 6px;border-left:4px solid #0f5132}table{width:100%;border-collapse:collapse;margin:6px 0}th,td{border:1px solid #333;padding:5px 8px;vertical-align:top}th{background:#eef5f0}.doc-signature{width:100%;margin-top:24px}.doc-footer-copy{text-align:center;font-size:9pt;color:#555;margin-top:20px}</style></head><body>${content}</body></html>`;const blob=new Blob(['\ufeff',docHtml],{type:'application/msword'});const url=URL.createObjectURL(blob);const a=document.createElement("a");const safeName=d.materiPokok.replace(/[^a-zA-Z0-9]+/g,"_").slice(0,35)||"Modul_Ajar";a.href=url;a.download=`Modul_KBC_${safeName}.doc`;document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);showToast("File Word (.doc) berhasil diunduh!")});
+document.getElementById("btnCopyPrompt").addEventListener("click",function(){const d=getFormData();const promptText=`Buatkan pengembangan lengkap Modul Ajar KBC dan Deep Learning:\n- Madrasah: ${d.namaMadrasah}\n- Mapel: ${d.mataPelajaran}\n- Fase: ${d.fase} - Kelas: ${d.kelas}\n- Materi: ${d.materiPokok}\n- Uraian: ${d.uraianMateri}\n- Contoh: ${d.contohNyata}\n- Pemantik: ${d.pertanyaanPemantik}\nSertakan Tujuan, Langkah Memahami-Mengaplikasi-Merefleksi detail, Asesmen, 5 soal LKPD, Rubrik 4 skala. Buat panjang & tidak generic.`;const ta=document.createElement("textarea");ta.value=promptText;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");showToast("Prompt AI berhasil disalin!")}catch(e){showToast("Gagal menyalin.")}document.body.removeChild(ta)});
+/* ✅ TRIGGER OTOMATIS */
+document.getElementById("uraianMateri").addEventListener("input",()=>autoGenerateFromUraian(false));
+document.getElementById("materiPokok").addEventListener("input",()=>autoGenerateFromUraian(false));
+document.getElementById("btnAutoContoh").addEventListener("click",()=>{autoGenerateFromUraian(true);showToast("Contoh Nyata dibuat ulang otomatis!")});
+document.getElementById("btnAutoTanya").addEventListener("click",()=>{autoGenerateFromUraian(true);showToast("Pertanyaan Pemantik dibuat ulang otomatis!")});
+window.addEventListener("DOMContentLoaded",()=>{renderHeaderImages();generateDokumen()});
+</script>
 </body>
 </html>
