@@ -84,9 +84,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 .toast{position:fixed;bottom:22px;right:22px;background:#0a3622;color:#fff;padding:11px 16px;border-radius:8px;border-left:4px solid var(--gold);font-size:.85rem;font-weight:600;opacity:0;transform:translateY(16px);pointer-events:none;transition:.25s;z-index:9999}
 .toast.show{opacity:1;transform:translateY(0)}
 @media print{
-  .doc-section-title{page-break-before:always!important;break-before:page!important}
-  .pertemuan-box{page-break-before:always!important;break-before:page!important;page-break-inside:avoid!important}
-  .doc-table, .doc-box{page-break-inside:avoid!important}
+  .doc-section, .pertemuan-box, .doc-box{page-break-inside:avoid!important;break-inside:avoid!important}
+  .doc-section-title{page-break-after:avoid!important;break-after:avoid!important}
 }
 </style>
 </head>
