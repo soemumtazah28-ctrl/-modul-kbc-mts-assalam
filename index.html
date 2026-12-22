@@ -84,8 +84,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 .toast{position:fixed;bottom:22px;right:22px;background:#0a3622;color:#fff;padding:11px 16px;border-radius:8px;border-left:4px solid var(--gold);font-size:.85rem;font-weight:600;opacity:0;transform:translateY(16px);pointer-events:none;transition:.25s;z-index:9999}
 .toast.show{opacity:1;transform:translateY(0)}
 @media print{
-  .doc-section, .pertemuan-box, .doc-box{page-break-inside:avoid!important;break-inside:avoid!important}
+  @page{size:A4;margin:14mm 15mm}
+  body{background:#fff;display:block}
+  .app-header,.sub-bar,.form-panel,.toast{display:none!important}
+  .main-workspace{display:block;padding:0;margin:0;max-width:none}
+  .preview-panel{border:none;box-shadow:none}
+  .panel-header{display:none!important}
+  .preview-scroll{display:block;padding:0;background:#fff;overflow:visible}
+  .paper-a4{max-width:none;width:auto;min-height:auto;box-shadow:none;padding:0;margin:0}
+  .cover-page{margin:0;page-break-after:always!important;break-after:page!important}
+  .pb{page-break-before:always!important;break-before:page!important}
+  .doc-table,.doc-box{page-break-inside:avoid!important;break-inside:avoid!important}
   .doc-section-title{page-break-after:avoid!important;break-after:avoid!important}
+  .pertemuan-box{page-break-inside:avoid!important;break-inside:avoid!important}
 }
 </style>
 </head>
@@ -305,7 +316,7 @@ function generateDokumen(){
   <table class="doc-table info-table"><tr><td>Kode Dokumen</td><td>${escapeHtml(d.kodeDokumen)}</td></tr><tr><td>Mata Pelajaran</td><td>${escapeHtml(d.mataPelajaran)}</td></tr><tr><td>Materi Pokok</td><td>${escapeHtml(d.materiPokok)}</td></tr><tr><td>Fase / Kelas</td><td>${escapeHtml(d.fase)} / ${escapeHtml(d.kelas)}</td></tr><tr><td>Semester / Tahun Ajaran</td><td>${escapeHtml(d.semester)} / ${escapeHtml(d.tahunAjaran)}</td></tr><tr><td>Alokasi Waktu</td><td>${escapeHtml(d.alokasiWaktu)} (${d.jpInfo.jmlPertemuan} Pertemuan)</td></tr><tr><td>Penyusun</td><td>${escapeHtml(d.namaGuru)}</td></tr></table>
   <div class="doc-signature"><div class="sig-col"><div>Mengetahui,</div><div>Kepala ${escapeHtml(d.namaMadrasah)}</div><div class="sig-space"></div><div class="sig-name">${escapeHtml(d.namaKepala)}</div><div>${d.nipKepala?"NIP. "+escapeHtml(d.nipKepala):"NIP. -"}</div></div><div class="sig-col"><div>Lemahsugih, ${tanggal}</div><div>Guru Mata Pelajaran</div><div class="sig-space"></div><div class="sig-name">${escapeHtml(d.namaGuru)}</div><div>${d.nipGuru?"NIP. "+escapeHtml(d.nipGuru):"NIP. -"}</div></div></div>
   <div style="text-align:center;margin-top:18px;font-size:10pt">Mengetahui, Pengawas Madrasah<br><br><br><span style="font-weight:bold;text-decoration:underline">${escapeHtml(d.namaPengawas)}</span><br>${d.nipPengawas?"NIP. "+escapeHtml(d.nipPengawas):"NIP. -"}</div>
-  <div class="doc-kop"><div class="doc-kop-logo">${kemenagHtml}</div><div class="doc-kop-text"><div class="instansi">Kementerian Agama Republik Indonesia<br>Lembaga Pendidikan Madrasah</div><div class="madrasah-name">${escapeHtml(d.namaMadrasah)}</div><div class="judul-dokumen">MODUL AJAR<br>KURIKULUM MERDEKA BERBASIS CINTA (KBC) &amp; DEEP LEARNING</div></div><div class="doc-kop-logo">${logoHtml}</div></div>
+  <div class="doc-kop pb"><div class="doc-kop-logo">${kemenagHtml}</div><div class="doc-kop-text"><div class="instansi">Kementerian Agama Republik Indonesia<br>Lembaga Pendidikan Madrasah</div><div class="madrasah-name">${escapeHtml(d.namaMadrasah)}</div><div class="judul-dokumen">MODUL AJAR<br>KURIKULUM MERDEKA BERBASIS CINTA (KBC) &amp; DEEP LEARNING</div></div><div class="doc-kop-logo">${logoHtml}</div></div>
   <div style="text-align:center;font-weight:bold;margin-bottom:8px">MODUL AJAR ${escapeHtml(d.mataPelajaran.toUpperCase())}<br>${escapeHtml(d.materiPokok.toUpperCase())}</div>
   <div class="doc-section-title">I. Informasi Umum</div>
   <table class="doc-table info-table">
@@ -343,10 +354,10 @@ function generateDokumen(){
   <tr><td><strong>Cerdas / Cepat</strong></td><td>Tantangan pengayaan: membuat proyek, menjadi tutor sebaya, presentasi kreasi.</td></tr>
   </tbody></table>
   <div class="doc-subhead">I. Kemitraan & Lingkungan Belajar</div><ul class="doc-list"><li><strong>Kemitraan:</strong> Kolaborasi guru, peserta didik, teman sebaya, orang tua/wali, dan masyarakat.</li><li><strong>Lingkungan Belajar:</strong> Ruang kelas yang aman, inklusif, hangat, saling menghargai, mendukung eksplorasi aktif dan refleksi diri. <em>Mindful, Meaningful, Joyful</em>.</li></ul>
-  <div class="doc-section-title">III. Langkah-Langkah Pembelajaran — ${d.jpInfo.jmlPertemuan} Pertemuan (Deep Learning)</div>
+  <div class="doc-section-title pb">III. Langkah-Langkah Pembelajaran — ${d.jpInfo.jmlPertemuan} Pertemuan (Deep Learning)</div>
   <p><em>Alokasi total ${escapeHtml(d.alokasiWaktu)} dibagi otomatis menjadi ${d.jpInfo.jmlPertemuan} pertemuan @ ${d.jpInfo.per} JP x ${d.jpInfo.menit} Menit. Tanggal tiap pertemuan sesuai jadwal madrasah.</em></p>
   ${pertemuanHtml}
-  <div class="doc-section-title">IV. Asesmen Pembelajaran</div>
+  <div class="doc-section-title pb">IV. Asesmen Pembelajaran</div>
   <table class="doc-table"><thead><tr><th style="width:25%">Jenis Asesmen</th><th style="width:28%">Teknik / Bentuk</th><th>Tujuan & Fokus Pengamatan</th></tr></thead><tbody>
   <tr><td><strong>Asesmen Awal (Diagnostik)</strong></td><td>Pertanyaan lisan, cek kesiapan, kuis awal (Pertemuan 1)</td><td>Mengidentifikasi pengetahuan awal, minat, gaya belajar, dan kesiapan emosional.</td></tr>
   <tr><td><strong>Asesmen Proses (Formatif)</strong></td><td>Observasi diskusi, LKPD, penilaian teman sebaya, jurnal refleksi (Setiap Pertemuan)</td><td>Memantau pemahaman konsep, keaktifan kolaborasi, serta sikap cinta (KBC).</td></tr>
@@ -362,7 +373,7 @@ function generateDokumen(){
   <p><strong>Pedoman Penskoran Essay:</strong> Skor 4 = Lengkap, tepat, disertai contoh & alasan logis. Skor 3 = Benar namun kurang lengkap. Skor 2 = Sebagian benar. Skor 1 = Kurang tepat / perlu bimbingan.</p>
   <div class="doc-subhead">C. Remedial & Pengayaan</div>
   <div class="doc-box"><p><strong>Remedial:</strong> Bagi peserta didik yang belum mencapai KKM / TP, guru memberikan pembelajaran ulang secara berkelompok kecil, LKPD remedial yang disederhanakan, dan bimbingan individual, kemudian dilakukan asesmen ulang (PG + Essay singkat) pada pertemuan berikutnya.</p><p><strong>Pengayaan:</strong> Bagi peserta didik yang sudah tuntas, diberi tugas pengayaan berupa proyek kreasi (poster, video edukasi, atau aksi sosial nyata terkait ${escapeHtml(d.materiPokok)}), menjadi tutor sebaya, dan presentasi di depan kelas.</p></div>
-  <div class="doc-section-title">V. Lampiran: LKPD, Rubrik, Glosarium & Refleksi</div>
+  <div class="doc-section-title pb">V. Lampiran: LKPD, Rubrik, Glosarium & Refleksi</div>
   <div class="doc-subhead">A. Lembar Kerja Peserta Didik (LKPD) — Berbasis Deep Learning</div>
   <div class="doc-box"><p><strong>Topik:</strong> ${escapeHtml(d.materiPokok)} &nbsp;|&nbsp; <strong>Nama / Kelompok:</strong> ............................. &nbsp;|&nbsp; <strong>Kelas:</strong> ${escapeHtml(d.kelas)}</p>
   <ol class="doc-list" style="margin-top:6px;"><li><strong>Eksplorasi (Memahami):</strong> Tuliskan 2 hal utama yang kalian pahami dari materi <em>${escapeHtml(d.materiPokok)}</em> dengan bahasa kalian sendiri!</li><li><strong>Aksi Nyata (Mengaplikasi):</strong> Berikan 1 contoh nyata penerapan materi ini di rumah, madrasah, atau masyarakat! <br><em>Contoh dari guru: ${escapeHtml(d.contohNyata)}</em></li><li><strong>Refleksi Hati (Merefleksi):</strong> Sikap baik apa yang ingin kalian biasakan setelah mempelajari materi ini?</li><li><strong>Studi Kasus:</strong> Jika temanmu belum memahami materi ini, apa yang akan kamu lakukan untuk membantunya dengan penuh cinta?</li><li><strong>Kreasi:</strong> Buatlah poster / kalimat ajakan / video singkat tentang <em>${escapeHtml(d.materiPokok)}</em> untuk mengajak teman berbuat baik!</li></ol></div>
