@@ -188,19 +188,31 @@ function getCPByFase(fase){
 }
 function autoGenerateFromUraian(force){
   const materi=document.getElementById("materiPokok").value.trim()||"materi ini";
+  const mapel=document.getElementById("mataPelajaran").value.trim().toLowerCase();
   const uraian=document.getElementById("uraianMateri").value.trim();
   if(uraian.length<20) return;
-  const u=uraian.toLowerCase();
+  const u=(materi+" "+uraian).toLowerCase();
   const contohEl=document.getElementById("contohNyata");
   const tanyaEl=document.getElementById("pertanyaanPemantik");
   let contoh="", tanya="";
-  if(u.includes("zakat")){contoh=`Siswa mengumpulkan zakat fitrah berupa beras di madrasah, lalu bersama guru membagikannya kepada tetangga yang kurang mampu menjelang Idul Fitri, sebagai wujud nyata dari ${materi}.`;tanya=`Apa yang akan terjadi di kampung kita jika tidak ada seorang pun yang mau menunaikan ${materi}? Bagaimana perasaanmu jika menjadi orang yang menerima zakat tersebut?`;}
-  else if(u.includes("sholat")||u.includes("shalat")||u.includes("salat")){contoh=`Siswa membiasakan ${materi} tepat waktu di mushola madrasah, mengajak teman yang masih bermain untuk ikut berjamaah.`;tanya=`Mengapa ${materi} harus kita kerjakan dengan penuh kesadaran, bukan hanya sekadar gerakan?`;}
-  else if(u.includes("puasa")||u.includes("ramadan")){contoh=`Siswa mempraktikkan ${materi} dengan menahan diri dari makan, minum, dan berkata kasar, lalu berbagi takjil kepada teman.`;tanya=`Apa hikmah terbesar dari ${materi} selain menahan lapar dan haus?`;}
-  else if(u.includes("asmaul")){contoh=`Siswa meneladani makna ${materi} dalam kehidupan sehari-hari, misalnya bersikap jujur, penyayang, dan suka menolong.`;tanya=`Jika Allah memiliki sifat ${materi}, sikap baik apa yang harus kita contoh dari sifat tersebut?`;}
-  else if(u.includes("akhlak")||u.includes("jujur")||u.includes("toleransi")){contoh=`Siswa mempraktikkan ${materi} di madrasah, misalnya berkata jujur saat ujian, meminta maaf jika salah, dan menghormati guru serta teman.`;tanya=`Pernahkah kamu melihat teman yang mengamalkan ${materi} di kehidupan nyata? Ceritakan!`;}
+  const isAgama=/fiqih|akidah|akhlak|quran|qur'an|hadis|hadits|ski|sejarah kebudayaan|bahasa arab|pai|pendidikan agama/.test(mapel);
+  const isIPA=/ipa|biologi|fisika|kimia|sains/.test(mapel);
+  const isMTK=/matematika|mtk/.test(mapel);
+  if(isMTK){
+    contoh=`Siswa menerapkan ${materi} dalam kehidupan sehari-hari, misalnya menghitung suhu, ketinggian, keuntungan dan kerugian di kantin, serta skor permainan dengan teliti, jujur, dan menunjukkan cara pengerjaannya langkah demi langkah.`;
+    tanya=`Dalam kehidupan sehari-hari, kapan kita membutuhkan ${materi}? Apa yang terjadi jika kita salah menghitung atau tidak teliti dalam berhitung?`;
+  }
+  else if(isIPA){
+    contoh=`Siswa mengamati langsung ${materi} di lingkungan madrasah, mencatat hasil pengamatan, mengelompokkan / menganalisis data, lalu mempresentasikan kesimpulan ilmiahnya sambil menjaga lingkungan sebagai ciptaan Allah.`;
+    tanya=`Apa yang kalian amati di lingkungan sekitar yang berkaitan dengan ${materi}? Bagaimana cara ilmuwan membuktikan dan menjelaskan fenomena tersebut secara ilmiah?`;
+  }
+  else if(isAgama && u.includes("zakat")){contoh=`Siswa mengumpulkan zakat fitrah berupa beras di madrasah, lalu bersama guru membagikannya kepada tetangga yang kurang mampu menjelang Idul Fitri, sebagai wujud nyata dari ${materi}.`;tanya=`Apa yang akan terjadi di kampung kita jika tidak ada seorang pun yang mau menunaikan ${materi}? Bagaimana perasaanmu jika menjadi orang yang menerima zakat tersebut?`;}
+  else if(isAgama && (u.includes("sholat")||u.includes("shalat")||u.includes("salat"))){contoh=`Siswa membiasakan ${materi} tepat waktu di mushola madrasah, mengajak teman yang masih bermain untuk ikut berjamaah.`;tanya=`Mengapa ${materi} harus kita kerjakan dengan penuh kesadaran, bukan hanya sekadar gerakan?`;}
+  else if(isAgama && (u.includes("puasa")||u.includes("ramadan"))){contoh=`Siswa mempraktikkan ${materi} dengan menahan diri dari makan, minum, dan berkata kasar, lalu berbagi takjil kepada teman.`;tanya=`Apa hikmah terbesar dari ${materi} selain menahan lapar dan haus?`;}
+  else if(isAgama && u.includes("asmaul")){contoh=`Siswa meneladani makna ${materi} dalam kehidupan sehari-hari, misalnya bersikap jujur, penyayang, dan suka menolong.`;tanya=`Jika Allah memiliki sifat ${materi}, sikap baik apa yang harus kita contoh dari sifat tersebut?`;}
+  else if(isAgama && (u.includes("akhlak")||u.includes("jujur")||u.includes("toleransi"))){contoh=`Siswa mempraktikkan ${materi} di madrasah, misalnya berkata jujur saat ujian, meminta maaf jika salah, dan menghormati guru serta teman.`;tanya=`Pernahkah kamu melihat teman yang mengamalkan ${materi} di kehidupan nyata? Ceritakan!`;}
   else if(u.includes("lingkungan")||u.includes("sampah")||u.includes("kebersihan")){contoh=`Siswa melakukan aksi nyata ${materi} di lingkungan madrasah, misalnya memilah sampah, menanam pohon, dan membersihkan kelas bersama.`;tanya=`Apa yang akan terjadi pada madrasah kita jika semua siswa tidak peduli dengan ${materi}?`;}
-  else{const k=uraian.split(".")[0];contoh=`Siswa menerapkan ${materi} dalam kehidupan sehari-hari di rumah, madrasah, dan masyarakat. Misalnya: ${k.toLowerCase()} diwujudkan dalam bentuk aksi nyata.`;tanya=`Mengapa ${materi} penting untuk kehidupan kita? Apa yang akan terjadi jika kita tidak mengamalkan ${materi}?`;}
+  else{const k=uraian.split(".")[0];contoh=`Siswa menerapkan ${materi} dalam kehidupan sehari-hari di rumah, madrasah, dan masyarakat. Misalnya: ${k.toLowerCase()} diwujudkan dalam bentuk aksi nyata.`;tanya=`Mengapa ${materi} penting untuk kehidupan kita? Apa yang akan terjadi jika kita tidak memahami dan menerapkan ${materi}?`;}
   if(force || !contohEl.value.trim()) contohEl.value=contoh;
   if(force || !tanyaEl.value.trim()) tanyaEl.value=tanya;
 }
