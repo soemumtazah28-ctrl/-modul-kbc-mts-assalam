@@ -193,7 +193,6 @@ handleImageUpload('inputKemenagFile',d=>{imgKemenag=d;try{localStorage.setItem('
 handleImageUpload('inputLogoFile',d=>{imgLogo=d;try{localStorage.setItem('imgLogo',d)}catch(e){}renderHeaderImages();generateModul(false)});
 handleImageUpload('inputGateFile',d=>{imgGate=d;try{localStorage.setItem('imgGate',d)}catch(e){}renderHeaderImages();generateModul(false)});
 document.getElementById('btnResetGambar').onclick=function(){imgKemenag=imgLogo=imgGate='';localStorage.removeItem('imgKemenag');localStorage.removeItem('imgLogo');localStorage.removeItem('imgGate');renderHeaderImages();generateModul(false);showToast('↺ Gambar direset!')};
-
 function kategoriMapel(mapel,materi){
  var m=(mapel+' '+materi).toLowerCase();
  if(/fiqih|fikih|akidah|aqidah|akhlak|quran|hadis|hadits|ski|sejarah kebudayaan islam|bahasa arab|pai|pendidikan agama|tahfidz|tajwid/.test(m))return'agama';
@@ -206,7 +205,6 @@ function kategoriMapel(mapel,materi){
 function kataKerja(kat){return kat==='agama'?'mengamalkan':'menerapkan'}
 function kataBenda(kat){return kat==='agama'?'pengamalan':'penerapan'}
 function kataDasar(kat){return kat==='agama'?'dalil / dasar ajaran':'alasan / dasar konsep'}
-
 function getCPOtomatis(mapel,fase,materi){
  var kat=kategoriMapel(mapel,materi),f=fase||'Fase D';
  var cp={
@@ -325,12 +323,26 @@ function buatSoalPG(d,contoh){
   ]);
  }
  var kk=kataKerja(kat),soal=[];
- var sA=kalimat[0]||('Pengertian '+d.materi),sB=kalimat[1]||sA,sC=kalimat[2]||sB;
+ var sA=kalimat[0]||('Pengertian '+d.materi),sB=kalimat[1]||sA,sC=kalimat[2]||sB,sD=kalimat[3]||sC;
  soal.push({t:'Berdasarkan uraian materi, pernyataan yang benar tentang '+d.materi+' adalah...',opsi:[d.materi+' tidak ada hubungannya dengan kehidupan sehari-hari.',sA,d.materi+' hanya perlu dihafal untuk ujian, tidak perlu dipahami.',d.materi+' adalah materi yang tidak perlu di'+kk+'.'],kunci:1});
  soal.push({t:'Perhatikan uraian berikut: "'+sB+'" Kesimpulan yang paling tepat adalah...',opsi:['Uraian tersebut bertentangan dengan materi '+d.materi+'.','Uraian tersebut tidak berkaitan dengan '+d.materi+'.','Uraian tersebut menjelaskan bagian penting dari '+d.materi+' yang harus dipahami peserta didik.','Uraian tersebut hanya pendapat tanpa dasar.'],kunci:2});
  soal.push({t:'Contoh '+kataBenda(kat)+' '+d.materi+' yang paling sesuai dengan uraian materi adalah...',opsi:[contoh,'Mengabaikan '+d.materi+' dalam kehidupan sehari-hari.','Mengejek teman yang belum memahami '+d.materi+'.','Menyembunyikan ilmu tentang '+d.materi+' dari teman.'],kunci:0});
- soal.push({t:'(HOTS) Seorang siswa sudah membaca uraian: "'+sC+'" Namun ia tidak me'+kk+'nya. Analisis yang paling tepat adalah...',opsi:['Ia sudah sempurna karena yang penting hafal saja.','Ia tidak perlu me'+kk+' '+d.materi+' sama sekali.','Me'+kk+' '+d.materi+' tidak memberi manfaat apa pun.','Pemahamannya belum sempurna karena ilmu tentang '+d.materi+' harus dipahami, di'+kk+', dan direfleksikan.'],kunci:3});
- soal.push({t:'(HOTS) Sikap terbaik setelah mempelajari '+d.materi+' adalah...',opsi:['Menghafal tanpa memahami maknanya.','Memahami, mengaplikasikan dalam kehidupan nyata, dan merefleksikan nilai cinta (KBC) dari materi tersebut.','Belajar hanya saat akan ujian.','Menyontek jawaban teman saat asesmen.'],kunci:1});
+ if(kat==='agama'){
+  soal.push({t:'(HOTS) Perhatikan uraian: "'+sC+'" Seorang siswa mengaku paham materi '+d.materi+', tetapi dalam keseharian ia tidak mengamalkannya dan tidak memberi teladan. Analisis yang paling tepat adalah...',opsi:['Ia sudah sempurna karena hafal dalilnya saja.','Pemahamannya belum sempurna, karena '+d.materi+' harus diyakini, diamalkan dengan ikhlas, dan diteladankan kepada sesama.','Mengamalkan '+d.materi+' cukup dilakukan saat diawasi guru.','Dalil tentang '+d.materi+' tidak perlu dikaitkan dengan perilaku.'],kunci:1});
+  soal.push({t:'(HOTS) Berdasarkan uraian: "'+sD+'" Sikap yang paling mencerminkan pengamalan '+d.materi+' adalah...',opsi:['Mengamalkan hanya agar dipuji teman.','Mengamalkan dengan ikhlas, istiqamah, dan mengajak orang lain dengan cara yang santun sebagai wujud cinta kepada Allah dan sesama.','Mengamalkan sekali saja lalu berhenti.','Mengetahui dalilnya tetapi menunda pengamalannya tanpa alasan.'],kunci:1});
+ }else if(kat==='ipa'){
+  soal.push({t:'(HOTS) Perhatikan uraian: "'+sC+'" Jika seorang siswa mengamati fenomena '+d.materi+' di lingkungan madrasah, kesimpulan yang paling ilmiah adalah...',opsi:['Kesimpulan dibuat berdasarkan perasaan tanpa pengamatan.','Kesimpulan dibuat berdasarkan data hasil pengamatan dan dikaitkan dengan konsep '+d.materi+'.','Kesimpulan cukup meniru kesimpulan kelompok lain.','Fenomena alam tidak perlu diamati karena sudah ada di buku.'],kunci:1});
+  soal.push({t:'(HOTS) Berdasarkan uraian: "'+sD+'" Tindakan yang paling tepat terkait '+d.materi+' di lingkungan sekitar adalah...',opsi:['Mengabaikan lingkungan karena bukan urusan siswa.','Menerapkan konsep '+d.materi+' untuk menjaga kelestarian lingkungan dan mencatat hasilnya dengan jujur.','Melakukan pengamatan asal-asalan tanpa mencatat.','Merusak lingkungan untuk membuktikan konsep.'],kunci:1});
+ }else if(kat==='ips'){
+  soal.push({t:'(HOTS) Perhatikan uraian: "'+sC+'" Jika dikaitkan dengan kehidupan bermasyarakat, analisis yang paling tepat tentang '+d.materi+' adalah...',opsi:[d.materi+' tidak berpengaruh pada kehidupan masyarakat.','Pemahaman '+d.materi+' membantu peserta didik bersikap peduli, gotong royong, dan bertanggung jawab di masyarakat.','Masyarakat tidak perlu memahami '+d.materi+'.',d.materi+' hanya urusan pemerintah.'],kunci:1});
+  soal.push({t:'(HOTS) Contoh sikap yang paling sesuai dengan materi '+d.materi+' adalah...',opsi:['Acuh terhadap masalah sosial di sekitar.','Peduli, bekerja sama, dan cinta tanah air dalam menyelesaikan masalah bersama.','Menyalahkan orang lain tanpa memberi solusi.','Mengutamakan kepentingan sendiri di atas kepentingan bersama.'],kunci:1});
+ }else if(kat==='bahasa'){
+  soal.push({t:'(HOTS) Perhatikan uraian: "'+sC+'" Kesimpulan isi yang paling tepat dari uraian tersebut adalah...',opsi:['Isi uraian tidak berkaitan dengan '+d.materi+'.','Uraian tersebut menyampaikan gagasan pokok tentang '+d.materi+' yang harus dipahami pembaca/pendengar.','Uraian tersebut hanya berisi kata-kata tanpa makna.','Gagasan pokok tidak perlu dicari dalam sebuah teks.'],kunci:1});
+  soal.push({t:'(HOTS) Sikap berbahasa yang paling sesuai setelah mempelajari '+d.materi+' adalah...',opsi:['Berbicara kasar agar didengar orang lain.','Menyampaikan gagasan dengan santun, jelas, dan percaya diri sesuai kaidah bahasa.','Diam saja dan tidak pernah berlatih berbicara/menulis.','Meniru tulisan orang lain tanpa memahami isinya.'],kunci:1});
+ }else{
+  soal.push({t:'(HOTS) Perhatikan uraian: "'+sC+'" Analisis yang paling tepat jika uraian tersebut dikaitkan dengan contoh nyata adalah...',opsi:['Contoh nyata tidak ada hubungannya dengan uraian.','Contoh nyata tersebut membuktikan penerapan konsep '+d.materi+' dalam kehidupan sehari-hari.','Konsep hanya berlaku di dalam buku.','Penerapan konsep tidak memerlukan pemahaman.'],kunci:1});
+  soal.push({t:'(HOTS) Berdasarkan uraian: "'+sD+'" Penerapan '+d.materi+' yang paling tepat adalah...',opsi:['Menerapkan hanya saat ujian.','Menerapkan dengan teliti, jujur, dan bertanggung jawab dalam kehidupan sehari-hari.','Menerapkan tanpa memahami konsepnya.','Tidak perlu menerapkan sama sekali.'],kunci:1});
+ }
  return acakKunci(soal);
 }
 function buatEssay(d,contoh,pemantik){
@@ -346,7 +358,6 @@ function buatEssay(d,contoh,pemantik){
   '(Aplikasi / Analisis) Perhatikan contoh nyata berikut: '+contoh+' Menurutmu, mengapa contoh tersebut merupakan '+kataBenda(kat)+' dari '+d.materi+'? Analisislah dengan mengaitkan nilai cinta (KBC) yang terkandung di dalamnya!',
   '(Refleksi / Kreasi) '+pemantik+' Tuliskan jawabanmu dan sikap baik apa yang akan kamu biasakan mulai hari ini setelah mempelajari '+d.materi+'!'];
 }
-/* ===== MODEL PEMBELAJARAN BEDA TOTAL ===== */
 function getModelDetail(d,contoh){
  var m=d.model;
  if(m.indexOf('Problem')>-1)return{
@@ -358,11 +369,11 @@ function getModelDetail(d,contoh){
   lkpd:['Produk/karya apa yang akan kelompokmu buat tentang '+esc(d.materi)+'?','Tuliskan alat, bahan, dan langkah pembuatannya!','Tuliskan jadwal dan pembagian tugas tiap anggota!','Tuliskan hasil akhir produk dan manfaatnya!'],
   asesmen:'Produk/karya proyek, presentasi produk, dan laporan proses pengerjaan.'};
  if(m.indexOf('Discovery')>-1)return{
-  inti:['<b>Stimulasi:</b> Guru memberi rangsangan berupa contoh: '+esc(contoh),'<b>Identifikasi Masalah:</b> Peserta didik mengidentifikasi hal yang ingin diketahui.','<b>Pengumpulan data:</b> Peserta didik mengamati dan mengumpulkan data dari materi '+esc(d.materi)+'.','<b>Pengolahan data:</b> Kelompok mengolah data dan menemukan pola/konsep.','<b>Pembuktian:</b> Kelompok membuktikan temuannya dengan contoh lain.','<b>Menarik Kesimpulan:</b> Peserta didik menyimpulkan konsep dengan bahasa sendiri.'],
+  inti:['<b>Stimulasi:</b> Guru memberi rangsangan berupa contoh: '+esc(contoh),'<b>Identifikasi Masalah:</b> Peserta didik mengidentifikasi hal yang ingin diketahui.','<b>Pengumpulan data:[STRIPPED] Peserta didik mengamati dan mengumpulkan data dari materi '+esc(d.materi)+'.','<b>Pengolahan data:[STRIPPED] Kelompok mengolah data dan menemukan pola/konsep.','<b>Pembuktian:</b> Kelompok membuktikan temuannya dengan contoh lain.','<b>Menarik Kesimpulan:</b> Peserta didik menyimpulkan konsep dengan bahasa sendiri.'],
   lkpd:['Apa yang kamu amati dari contoh yang diberikan guru?','Tuliskan dugaan/temuan sementaramu tentang '+esc(d.materi)+'!','Buktikan dugaanmu dengan data/contoh dari uraian materi!','Tuliskan kesimpulan penemuan kelompokmu!'],
   asesmen:'Lembar penemuan, kesimpulan konsep, dan presentasi hasil penemuan.'};
  if(m.indexOf('Inquiry')>-1)return{
-  inti:['<b>Orientasi:</b> Guru mengondisikan peserta didik siap menyelidiki '+esc(d.materi)+'.','<b>Merumuskan Masalah:</b> Peserta didik membuat pertanyaan penyelidikan.','<b>Hipotesis:</b> Peserta didik membuat jawaban sementara.','<b>Mengumpulkan data:</b> Peserta didik mencari data dari pengamatan dan sumber belajar.','<b>Menguji Hipotesis:</b> Data dibandingkan dengan hipotesis.','<b>Kesimpulan:</b> Peserta didik menarik kesimpulan penyelidikan.'],
+  inti:['<b>Orientasi:</b> Guru mengondisikan peserta didik siap menyelidiki '+esc(d.materi)+'.','<b>Merumuskan Masalah:</b> Peserta didik membuat pertanyaan penyelidikan.','<b>Hipotesis:</b> Peserta didik membuat jawaban sementara.','<b>Mengumpulkan data:[STRIPPED] Peserta didik mencari data dari pengamatan dan sumber belajar.','<b>Menguji Hipotesis:</b> Data dibandingkan dengan hipotesis.','<b>Kesimpulan:</b> Peserta didik menarik kesimpulan penyelidikan.'],
   lkpd:['Tuliskan rumusan masalah/pertanyaan penyelidikan kelompokmu!','Tuliskan hipotesis (jawaban sementara) kalian!','Tuliskan data yang kalian kumpulkan!','Apakah hipotesis terbukti? Tuliskan kesimpulan penyelidikan!'],
   asesmen:'Laporan penyelidikan: rumusan masalah, hipotesis, data, dan kesimpulan.'};
  if(m.indexOf('Cooperative')>-1)return{
