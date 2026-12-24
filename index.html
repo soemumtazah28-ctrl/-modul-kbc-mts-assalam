@@ -215,12 +215,31 @@ function buildSoalPG(d){
       {q:`Tujuan utama zakat dalam kehidupan sosial adalah...`, o:["Memperkaya amil zakat","Membersihkan harta & jiwa serta menumbuhkan kepedulian sosial","Mengurangi jumlah penduduk miskin dengan cepat","Membuat orang kaya semakin dihormati"], k:"B"},
     ];
   }
+  const kalimat=d.uraianMateri.split(".").map(s=>s.trim()).filter(s=>s.length>25);
+  const s1=kalimat[0]||d.uraianMateri;
+  const s2=kalimat[1]||s1;
+  const s3=kalimat[2]||s2;
+  const s4=kalimat[3]||s3;
+  function buatSoal(q,benar,salah,pos){
+    const o=salah.slice(0,3); o.splice(pos,0,benar);
+    return {q:q,o:o,k:"ABCD"[pos]};
+  }
   return [
-    {q:`Pengertian yang paling tepat tentang ${m} adalah...`, o:[`Tidak ada hubungannya dengan kehidupan sehari-hari`,`Sesuai dengan uraian materi: ${d.uraianMateri.slice(0,90)}...`,`Hanya teori tanpa praktik`,`Hanya untuk dihafal saat ujian`], k:"B"},
-    {q:`Tujuan utama mempelajari ${m} adalah...`, o:["Agar dapat nilai 100","Agar dipahami, diamalkan, dan memberi manfaat dalam kehidupan","Agar bisa menghafal saja","Agar cepat naik kelas"], k:"B"},
-    {q:`Contoh penerapan ${m} yang paling sesuai dengan nilai cinta kepada sesama adalah...`, o:[d.contohNyata.slice(0,120), "Mengejek teman yang belum paham","Menyembunyikan ilmu dari teman","Belajar sendiri tanpa peduli teman"], k:"A"},
-    {q:`Jika seseorang sudah memahami ${m} tetapi tidak mengamalkannya, maka...`, o:["Ilmunya belum bermanfaat secara maksimal","Sudah cukup karena sudah paham","Tidak perlu diamalkan","Ilmu itu akan hilang sendiri"], k:"A"},
-    {q:`Sikap yang menunjukkan Deep Learning dalam mempelajari ${m} adalah...`, o:["Menghafal tanpa memahami","Memahami, mengaplikasi, dan merefleksi dengan penuh kesadaran","Menyontek saat ujian","Belajar hanya saat ada ujian"], k:"B"},
+    buatSoal(`Berdasarkan uraian materi, pernyataan yang benar tentang ${m} adalah...`,
+      s1+".",
+      [`${m} tidak ada hubungannya dengan kehidupan sehari-hari.`,`${m} hanya perlu dihafal untuk ujian, tidak perlu dipahami.`,`${m} adalah materi yang tidak perlu diamalkan.`],1),
+    buatSoal(`Perhatikan uraian berikut: "${s2}." Kesimpulan yang paling tepat dari uraian tersebut adalah...`,
+      `Uraian tersebut menjelaskan bagian penting dari ${m} yang harus dipahami peserta didik.`,
+      [`Uraian tersebut bertentangan dengan materi ${m}.`,`Uraian tersebut tidak berkaitan dengan ${m} sama sekali.`,`Uraian tersebut hanya pendapat tanpa dasar.`],2),
+    buatSoal(`Contoh penerapan ${m} yang paling sesuai dengan uraian materi adalah...`,
+      d.contohNyata,
+      [`Mengabaikan ${m} dalam kehidupan sehari-hari.`,`Mengejek teman yang belum memahami ${m}.`,`Menyembunyikan ilmu tentang ${m} dari teman.`],0),
+    buatSoal(`(HOTS) Seorang siswa sudah membaca uraian: "${s3}." Namun ia tidak mengamalkannya. Analisis yang paling tepat adalah...`,
+      `Pemahamannya belum sempurna karena ilmu tentang ${m} harus dipahami, diamalkan, dan direfleksikan.`,
+      [`Ia sudah sempurna karena yang penting hafal saja.`,`Ia tidak perlu mengamalkan ${m} sama sekali.`,`Mengamalkan ${m} tidak memberi manfaat apa pun.`],3),
+    buatSoal(`(HOTS) Berdasarkan uraian: "${s4}." Sikap terbaik yang harus dilakukan peserta didik setelah mempelajari ${m} adalah...`,
+      `Memahami, mengaplikasikan dalam kehidupan nyata, dan merefleksikan nilai cinta (KBC) dari materi tersebut.`,
+      [`Menghafal tanpa memahami maknanya.`,`Belajar hanya saat akan ujian.`,`Menyontek jawaban teman saat asesmen.`],1),
   ];
 }
 function parseJP(alokasi, jpPer){
