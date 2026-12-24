@@ -194,7 +194,6 @@ handleImageUpload('inputLogoFile',d=>{imgLogo=d;try{localStorage.setItem('imgLog
 handleImageUpload('inputGateFile',d=>{imgGate=d;try{localStorage.setItem('imgGate',d)}catch(e){}renderHeaderImages();generateModul(false)});
 document.getElementById('btnResetGambar').onclick=function(){imgKemenag=imgLogo=imgGate='';localStorage.removeItem('imgKemenag');localStorage.removeItem('imgLogo');localStorage.removeItem('imgGate');renderHeaderImages();generateModul(false);showToast('↺ Gambar direset!')};
 
-/* ===== DETEKSI MAPEL: SATU PINTU, SEMUA SINKRON DARI SINI ===== */
 function kategoriMapel(mapel,materi){
  var m=(mapel+' '+materi).toLowerCase();
  if(/fiqih|fikih|akidah|aqidah|akhlak|quran|hadis|hadits|ski|sejarah kebudayaan islam|bahasa arab|pai|pendidikan agama|tahfidz|tajwid/.test(m))return'agama';
@@ -208,7 +207,6 @@ function kataKerja(kat){return kat==='agama'?'mengamalkan':'menerapkan'}
 function kataBenda(kat){return kat==='agama'?'pengamalan':'penerapan'}
 function kataDasar(kat){return kat==='agama'?'dalil / dasar ajaran':'alasan / dasar konsep'}
 
-/* ===== CP OTOMATIS SESUAI MAPEL + FASE ===== */
 function getCPOtomatis(mapel,fase,materi){
  var kat=kategoriMapel(mapel,materi),f=fase||'Fase D';
  var cp={
@@ -225,8 +223,6 @@ function getCP(d){
  if(d.sumberCP==='manual'&&d.cpManual.trim())return{teks:d.cpManual.trim(),sumber:'Manual dari Guru (sesuai Buku Guru / BSKAP)'};
  return{teks:getCPOtomatis(d.mapel,d.fase,d.materi),sumber:'Otomatis dari Generator sesuai Mapel & Fase — sesuaikan dengan Buku Guru resmi'};
 }
-
-/* ===== SUMBER, SARANA, GLOSARIUM, PUSTAKA OTOMATIS ===== */
 function getSumberAuto(d){
  var kat=kategoriMapel(d.mapel,d.materi);
  var s={
@@ -262,8 +258,6 @@ function getPustaka(d){
  if(kat==='agama')return['Kementerian Agama RI. Buku Guru dan Buku Siswa '+d.mapel+' '+d.kelas+' Madrasah Tsanawiyah. Jakarta: Direktorat KSKK Madrasah.','Kementerian Agama RI. Al-Qur\u2019an dan Terjemahannya.','Kementerian Agama RI. Panduan Kurikulum Berbasis Cinta (KBC) dan Deep Learning pada Madrasah.'];
  return['Kemendikbudristek/Kementerian Agama RI. Buku Guru dan Buku Siswa '+d.mapel+' '+d.kelas+'.','Kementerian Agama RI. Panduan Kurikulum Berbasis Cinta (KBC) dan Deep Learning pada Madrasah.','Sumber belajar lain yang relevan dengan materi '+d.materi+'.'];
 }
-
-/* ===== CONTOH & PEMANTIK SINKRON MAPEL ===== */
 function buatContohNyata(mapel,materi,uraian){
  var kat=kategoriMapel(mapel,materi),m=(materi+' '+uraian).toLowerCase();
  if(kat==='matematika'){
@@ -287,8 +281,6 @@ function buatPertanyaanPemantik(mapel,materi,uraian){
  if(kat==='agama')return'Mengapa Allah memerintahkan kita terkait '+materi+'? Apa yang kamu rasakan ketika mengamalkannya dengan ikhlas?';
  return'Dalam kehidupan sehari-hari, kapan kita membutuhkan '+materi+'? Mengapa materi ini penting untuk dipelajari?';
 }
-
-/* ===== URAIAN, TP, ATP ===== */
 function splitUraian(u){if(!u||!u.trim())return[];var parts=u.trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/);return parts.map(s=>s.trim()).filter(s=>s.length>3)}
 function getTP(d){
  var kat=kategoriMapel(d.mapel,d.materi);
@@ -301,8 +293,6 @@ function getTP(d){
   tp3];
 }
 function getATP(d){var tp=getTP(d);return tp.map((t,i)=>'TP '+(i+1)+': '+t).join(' ')}
-
-/* ===== SOAL PG SINKRON: MTK=HITUNGAN, IPA=KONSEP, AGAMA=DALIL ===== */
 function acakKunci(soal){
  var pola=['B','C','A','D','B'];
  soal.forEach(function(s,i){
@@ -334,9 +324,7 @@ function buatSoalPG(d,contoh){
    {t:'(HOTS) Manfaat mempelajari '+d.materi+' adalah...',opsi:['Hanya untuk ujian.','Membantu menyelesaikan masalah sehari-hari secara logis dan teliti.','Tidak ada manfaatnya.','Membuat perhitungan semakin rumit.'],kunci:1}
   ]);
  }
- /* Agama, IPA, IPS, Bahasa, Umum: dari uraian guru */
- var kk=kataKerja(kat);
- var soal=[];
+ var kk=kataKerja(kat),soal=[];
  var sA=kalimat[0]||('Pengertian '+d.materi),sB=kalimat[1]||sA,sC=kalimat[2]||sB;
  soal.push({t:'Berdasarkan uraian materi, pernyataan yang benar tentang '+d.materi+' adalah...',opsi:[d.materi+' tidak ada hubungannya dengan kehidupan sehari-hari.',sA,d.materi+' hanya perlu dihafal untuk ujian, tidak perlu dipahami.',d.materi+' adalah materi yang tidak perlu di'+kk+'.'],kunci:1});
  soal.push({t:'Perhatikan uraian berikut: "'+sB+'" Kesimpulan yang paling tepat adalah...',opsi:['Uraian tersebut bertentangan dengan materi '+d.materi+'.','Uraian tersebut tidak berkaitan dengan '+d.materi+'.','Uraian tersebut menjelaskan bagian penting dari '+d.materi+' yang harus dipahami peserta didik.','Uraian tersebut hanya pendapat tanpa dasar.'],kunci:2});
@@ -346,7 +334,7 @@ function buatSoalPG(d,contoh){
  return acakKunci(soal);
 }
 function buatEssay(d,contoh,pemantik){
- var kat=kategoriMapel(d.mapel,d.materi),kk=kataKerja(kat);
+ var kat=kategoriMapel(d.mapel,d.materi);
  if(kat==='matematika'&&/bilangan bulat/i.test(d.materi+' '+d.uraian)){
   return[
    '(Pemahaman) Jelaskan dengan bahasamu sendiri apa yang dimaksud dengan bilangan bulat positif dan negatif! Berikan masing-masing 2 contohnya.',
@@ -358,8 +346,34 @@ function buatEssay(d,contoh,pemantik){
   '(Aplikasi / Analisis) Perhatikan contoh nyata berikut: '+contoh+' Menurutmu, mengapa contoh tersebut merupakan '+kataBenda(kat)+' dari '+d.materi+'? Analisislah dengan mengaitkan nilai cinta (KBC) yang terkandung di dalamnya!',
   '(Refleksi / Kreasi) '+pemantik+' Tuliskan jawabanmu dan sikap baik apa yang akan kamu biasakan mulai hari ini setelah mempelajari '+d.materi+'!'];
 }
-
-/* ===== AMBIL DATA FORM ===== */
+/* ===== MODEL PEMBELAJARAN BEDA TOTAL ===== */
+function getModelDetail(d,contoh){
+ var m=d.model;
+ if(m.indexOf('Problem')>-1)return{
+  inti:['<b>Orientasi Masalah:</b> Guru menyajikan masalah nyata: '+esc(contoh),'<b>Mengorganisasi:</b> Peserta didik berkelompok, membagi tugas untuk memecahkan masalah.','<b>Penyelidikan:</b> Kelompok mengumpulkan informasi dari uraian materi '+esc(d.materi)+' dan sumber belajar.','<b>Presentasi Solusi:</b> Kelompok menyajikan solusi masalah, kelompok lain menanggapi.','<b>Evaluasi:</b> Guru dan peserta didik mengevaluasi proses pemecahan masalah.'],
+  lkpd:['Tuliskan masalah apa yang kalian temukan dari contoh nyata di atas!','Apa penyebab masalah tersebut? Kaitkan dengan materi '+esc(d.materi)+'!','Tuliskan solusi kelompokmu langkah demi langkah!','Apa kesimpulan dan sikap baik yang akan kalian lakukan?'],
+  asesmen:'Presentasi solusi masalah dan laporan hasil diskusi kelompok.'};
+ if(m.indexOf('Project')>-1)return{
+  inti:['<b>Pertanyaan Mendasar:</b> Guru mengajukan pertanyaan proyek terkait '+esc(d.materi)+'.','<b>Merancang Proyek:</b> Kelompok merancang produk/karya, alat bahan, dan pembagian tugas.','<b>Menyusun Jadwal:</b> Kelompok membuat jadwal pengerjaan proyek.','<b>Memonitor:</b> Guru memantau dan membimbing pengerjaan produk kelompok.','<b>Presentasi Produk:</b> Kelompok memamerkan dan mempresentasikan produknya.','<b>Evaluasi:</b> Refleksi proses dan hasil proyek.'],
+  lkpd:['Produk/karya apa yang akan kelompokmu buat tentang '+esc(d.materi)+'?','Tuliskan alat, bahan, dan langkah pembuatannya!','Tuliskan jadwal dan pembagian tugas tiap anggota!','Tuliskan hasil akhir produk dan manfaatnya!'],
+  asesmen:'Produk/karya proyek, presentasi produk, dan laporan proses pengerjaan.'};
+ if(m.indexOf('Discovery')>-1)return{
+  inti:['<b>Stimulasi:</b> Guru memberi rangsangan berupa contoh: '+esc(contoh),'<b>Identifikasi Masalah:</b> Peserta didik mengidentifikasi hal yang ingin diketahui.','<b>Pengumpulan data:</b> Peserta didik mengamati dan mengumpulkan data dari materi '+esc(d.materi)+'.','<b>Pengolahan data:</b> Kelompok mengolah data dan menemukan pola/konsep.','<b>Pembuktian:</b> Kelompok membuktikan temuannya dengan contoh lain.','<b>Menarik Kesimpulan:</b> Peserta didik menyimpulkan konsep dengan bahasa sendiri.'],
+  lkpd:['Apa yang kamu amati dari contoh yang diberikan guru?','Tuliskan dugaan/temuan sementaramu tentang '+esc(d.materi)+'!','Buktikan dugaanmu dengan data/contoh dari uraian materi!','Tuliskan kesimpulan penemuan kelompokmu!'],
+  asesmen:'Lembar penemuan, kesimpulan konsep, dan presentasi hasil penemuan.'};
+ if(m.indexOf('Inquiry')>-1)return{
+  inti:['<b>Orientasi:</b> Guru mengondisikan peserta didik siap menyelidiki '+esc(d.materi)+'.','<b>Merumuskan Masalah:</b> Peserta didik membuat pertanyaan penyelidikan.','<b>Hipotesis:</b> Peserta didik membuat jawaban sementara.','<b>Mengumpulkan data:</b> Peserta didik mencari data dari pengamatan dan sumber belajar.','<b>Menguji Hipotesis:</b> Data dibandingkan dengan hipotesis.','<b>Kesimpulan:</b> Peserta didik menarik kesimpulan penyelidikan.'],
+  lkpd:['Tuliskan rumusan masalah/pertanyaan penyelidikan kelompokmu!','Tuliskan hipotesis (jawaban sementara) kalian!','Tuliskan data yang kalian kumpulkan!','Apakah hipotesis terbukti? Tuliskan kesimpulan penyelidikan!'],
+  asesmen:'Laporan penyelidikan: rumusan masalah, hipotesis, data, dan kesimpulan.'};
+ if(m.indexOf('Cooperative')>-1)return{
+  inti:['<b>Penyampaian Tujuan:</b> Guru menyampaikan tujuan dan memotivasi peserta didik.','<b>Pembagian Kelompok:</b> Peserta didik dibagi kelompok heterogen, tiap anggota punya peran.','<b>Diskusi Kelompok:</b> Tiap anggota bertanggung jawab atas bagiannya tentang '+esc(d.materi)+'.','<b>Presentasi:</b> Perwakilan kelompok mempresentasikan, anggota lain siap ditanya.','<b>Penghargaan:</b> Guru memberi penghargaan kelompok dan individu.'],
+  lkpd:['Tuliskan nama anggota dan peran masing-masing!','Tuliskan bagian materi '+esc(d.materi)+' yang menjadi tanggung jawabmu!','Tuliskan hasil diskusi kelompokmu!','Tuliskan apa yang kamu pelajari dari teman kelompokmu!'],
+  asesmen:'Nilai kelompok, nilai individu, dan keaktifan tiap anggota.'};
+ return{
+  inti:['<b>Konstruktivisme:</b> Peserta didik membangun pemahaman dari pengalaman nyata: '+esc(contoh),'<b>Bertanya:</b> Peserta didik bertanya tentang kaitan materi dengan kehidupan.','<b>Masyarakat Belajar:</b> Diskusi kelompok berbagi pengalaman nyata.','<b>Pemodelan:</b> Guru/siswa memberi contoh penerapan '+esc(d.materi)+' yang benar.','<b>Refleksi:</b> Peserta didik merefleksikan penerapan dalam hidupnya.','<b>Penilaian Nyata:</b> Guru menilai dari penerapan nyata peserta didik.'],
+  lkpd:['Tuliskan pengalaman nyatamu yang berkaitan dengan '+esc(d.materi)+'!','Bagaimana materi ini diterapkan di rumah dan di madrasah?','Tuliskan contoh penerapan yang benar menurut kelompokmu!','Sikap apa yang akan kamu biasakan mulai hari ini?'],
+  asesmen:'Penilaian nyata: penerapan materi dalam kehidupan sehari-hari dan refleksi.'};
+}
 function val(id){var el=document.getElementById(id);return el?el.value.trim():''}
 function getFormData(){
  return{
@@ -395,7 +409,7 @@ document.querySelectorAll('input[name="sumberCP"]').forEach(function(r){
 ['mataPelajaran','materiPokok','uraianMateri','fase'].forEach(function(id){
  document.getElementById(id).addEventListener('change',function(){autoFillContoh();autoFillTanya();generateModul(false)});
 });
-  function hitungPertemuan(d){
+function hitungPertemuan(d){
  var m=d.alokasi.match(/(\d+)\s*JP/i),total=m?parseInt(m[1]):2;
  return Math.max(1,Math.min(3,Math.ceil(total/d.jp)));
 }
@@ -409,6 +423,7 @@ function generateModul(notify){
  var contoh=d.contoh||buatContohNyata(d.mapel,d.materi,d.uraian);
  var pemantik=d.pemantik||buatPertanyaanPemantik(d.mapel,d.materi,d.uraian);
  var cp=getCP(d),tp=getTP(d),kalimat=splitUraian(d.uraian);
+ var modelDetail=getModelDetail(d,contoh);
  var uraianHTML=kalimat.length?kalimat.map(s=>esc(s)).join(' '):esc('Materi '+d.materi+' dipelajari peserta didik melalui pengamatan, diskusi, dan penerapan dalam kehidupan sehari-hari.');
  var jml=hitungPertemuan(d),kk=kataKerja(kat);
  var fokus=['Memahami Konsep '+d.materi,'Menganalisis dan Mendiskusikan '+d.materi,'Menerapkan dan Merefleksikan '+d.materi];
@@ -417,23 +432,19 @@ function generateModul(notify){
  for(var i=0;i<jml;i++){
   pertemuanHTML+='<div class="pertemuan-box"><div class="pertemuan-title">Pertemuan '+(i+1)+' — '+esc(fokus[i])+' ('+d.jp+' JP)</div>'
   +'<p><b>Hari/Tanggal:</b> '+esc(tanggalPertemuan(d,i))+'</p>'
-  +'<p class="doc-subhead">A. Pendahuluan (10 Menit)</p><ol class="doc-list"><li>Guru membuka dengan salam, doa, dan mengecek kehadiran dengan penuh cinta.</li><li>Apersepsi: '+esc(pemantik)+'</li><li>Guru menyampaikan tujuan pembelajaran pertemuan '+(i+1)+'.</li></ol>'
+  +'<p class="doc-subhead">A. Pendahuluan (10 Menit)</p><ol class="doc-list"><li>Guru membuka dengan salam, doa, dan mengecek kehadiran dengan penuh cinta.</li><li>Apersepsi: '+esc(pemantik)+'</li><li>Guru menyampaikan tujuan pembelajaran pertemuan '+(i+1)+' dan model '+esc(d.model)+'.</li></ol>'
   +'<p class="doc-subhead">B. Kegiatan Inti ('+(d.jp*40-20)+' Menit) — Deep Learning &amp; '+esc(d.model)+'</p><ol class="doc-list">'
-  +'<li><b>Mindful:</b> Peserta didik mengamati/membaca uraian materi '+esc(d.materi)+' dengan fokus dan tenang.</li>'
-  +'<li><b>Meaningful:</b> Diskusi kelompok menganalisis materi, contoh nyata: '+esc(contoh)+'</li>'
-  +'<li>Peserta didik mengerjakan LKPD Pertemuan '+(i+1)+' secara berkelompok.</li>'
-  +'<li>Presentasi hasil diskusi, kelompok lain menanggapi dengan santun.</li>'
-  +'<li>Guru memberi penguatan konsep dan nilai cinta (KBC): '+esc(d.kbc.join(', ')||'-')+'.</li></ol>'
+  +'<li><b>Mindful:</b> Peserta didik fokus, tenang, dan siap mengikuti pembelajaran dengan penuh kesadaran.</li>'
+  +modelDetail.inti.map(s=>'<li>'+s+'</li>').join('')
+  +'<li><b>Meaningful &amp; Joyful:</b> Guru memberi penguatan konsep '+esc(d.materi)+' dan nilai cinta (KBC): '+esc(d.kbc.join(', ')||'-')+', dalam suasana belajar yang menyenangkan.</li></ol>'
   +'<p class="doc-subhead">C. Penutup (10 Menit)</p><ol class="doc-list"><li>Refleksi: apa yang dipelajari, apa yang dirasakan, apa yang akan di'+kk+'.</li><li>Kesimpulan bersama dan doa penutup.</li></ol></div>';
  }
  var lkpdHTML='';
  for(var j=0;j<jml;j++){
-  lkpdHTML+='<div class="doc-box"><p><b>LKPD Pertemuan '+(j+1)+' — '+esc(d.materi)+'</b></p>'
+  lkpdHTML+='<div class="doc-box"><p><b>LKPD Pertemuan '+(j+1)+' — '+esc(d.materi)+' ('+esc(d.model)+')</b></p>'
   +'<p>Nama Kelompok: .................... &nbsp; Kelas: '+esc(d.kelas)+'</p><ol class="doc-list">'
-  +'<li>Tuliskan pengertian '+esc(d.materi)+' dengan bahasamu sendiri!</li>'
-  +'<li>Tuliskan '+esc(kataDasar(kat))+' yang berkaitan dengan '+esc(d.materi)+'!</li>'
-  +'<li>Diskusikan contoh nyata berikut: '+esc(contoh)+' Mengapa contoh itu sesuai dengan materi?</li>'
-  +'<li>Tuliskan kesimpulan kelompokmu dan sikap baik yang akan kalian biasakan!</li></ol></div>';
+  +modelDetail.lkpd.map(s=>'<li>'+s+'</li>').join('')
+  +'</ol></div>';
  }
  var soal=buatSoalPG(d,contoh),essay=buatEssay(d,contoh,pemantik);
  var pgHTML=soal.map(function(s,i){
@@ -458,6 +469,7 @@ function generateModul(notify){
  +'<tr><td>Fase / Kelas / Semester</td><td>'+esc(d.fase)+' / '+esc(d.kelas)+' / '+esc(d.semester)+'</td></tr>'
  +'<tr><td>Materi Pokok</td><td>'+esc(d.materi)+'</td></tr>'
  +'<tr><td>Alokasi Waktu</td><td>'+esc(d.alokasi)+' ('+jml+' Pertemuan)</td></tr>'
+ +'<tr><td>Model Pembelajaran</td><td>'+esc(d.model)+'</td></tr>'
  +'<tr><td>Tahun Ajaran</td><td>'+esc(d.tahun)+'</td></tr>'
  +'<tr><td>Guru Pengampu</td><td>'+esc(d.guru)+(d.nipGuru?' (NIP. '+esc(d.nipGuru)+')':'')+'</td></tr>'
  +'<tr><td>Kepala Madrasah</td><td>'+esc(d.kepala)+(d.nipKepala?' (NIP. '+esc(d.nipKepala)+')':'')+'</td></tr>'+pengawasRow+'</table>'
@@ -476,12 +488,13 @@ function generateModul(notify){
 
  +'<div class="doc-section-title pb">L. Asesmen / Penilaian</div>'
  +'<p class="doc-subhead">1. Asesmen Diagnostik</p><p>'+esc(pemantik)+'</p>'
- +'<p class="doc-subhead">2. Asesmen Formatif</p><p>Observasi diskusi, hasil LKPD, dan presentasi kelompok selama pembelajaran.</p>'
+ +'<p class="doc-subhead">2. Asesmen Formatif ('+esc(d.model)+')</p><p>'+esc(modelDetail.asesmen)+' Observasi diskusi dan hasil LKPD selama pembelajaran.</p>'
  +'<p class="doc-subhead">3. Asesmen Sumatif</p><p><b>A. Soal Pilihan Ganda — 5 Soal</b></p>'+pgHTML
  +'<p><b>Kunci Jawaban PG (Untuk Guru):</b> '+kunci+'</p>'
  +'<p><b>B. Soal Essay / Uraian — 3 Soal</b></p><ol class="doc-list">'+essay.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ol>'
  +'<table class="doc-table"><tr><th>Aspek</th><th>Sangat Baik (4)</th><th>Baik (3)</th><th>Cukup (2)</th><th>Perlu Bimbingan (1)</th></tr>'
  +'<tr><td>Pemahaman Konsep</td><td>Menjelaskan dengan tepat dan lengkap</td><td>Menjelaskan dengan tepat</td><td>Menjelaskan sebagian</td><td>Belum mampu menjelaskan</td></tr>'
+ +'<tr><td>Proses ('+esc(d.model)+')</td><td>'+esc(modelDetail.asesmen)+'</td><td>Melaksanakan dengan baik</td><td>Melaksanakan sebagian</td><td>Belum melaksanakan</td></tr>'
  +'<tr><td>'+(kat==='agama'?'Pengamalan':'Penerapan')+' &amp; Sikap (KBC)</td><td>Konsisten dan memberi teladan</td><td>Konsisten</td><td>Kadang-kadang</td><td>Belum menunjukkan</td></tr></table>'
 
  +'<div class="doc-section-title">M. Pengayaan &amp; Remedial</div><p><b>Pengayaan:</b> Peserta didik yang tuntas diberi tugas pendalaman terkait '+esc(d.materi)+' dan membantu teman sebaya.</p><p><b>Remedial:</b> Peserta didik yang belum tuntas diberi bimbingan ulang dan tugas perbaikan sesuai kesulitan yang dialami.</p>'
@@ -492,9 +505,10 @@ function generateModul(notify){
  +'<div class="doc-signature"><div class="sig-col">Mengetahui,<br>Kepala Madrasah<div class="sig-space"></div><div class="sig-name">'+esc(d.kepala)+'</div>'+(d.nipKepala?'NIP. '+esc(d.nipKepala):'')+'</div>'
  +'<div class="sig-col">Lemahsugih, '+esc(tanggalPertemuan(d,0))+'<br>Guru Mata Pelajaran<div class="sig-space"></div><div class="sig-name">'+esc(d.guru)+'</div>'+(d.nipGuru?'NIP. '+esc(d.nipGuru):'')+'</div></div>'
  +'<div class="doc-footer-copy">Modul Ajar '+esc(d.mapel)+' — '+esc(d.madrasah)+' | Kurikulum Berbasis Cinta (KBC) &amp; Deep Learning | &copy; @khang popo &amp; AI Gemini</div>';
- if(notify)showToast('✅ Modul berhasil dibuat, sinkron mapel '+d.mapel+'!');
+ if(notify)showToast('✅ Modul berhasil dibuat, sinkron mapel '+d.mapel+' & model '+d.model+'!');
 }
 document.getElementById('modulForm').addEventListener('submit',function(e){e.preventDefault();generateModul(true)});
+document.getElementById('modelPembelajaran').addEventListener('change',function(){generateModul(false);showToast('🔄 Model diganti, Kegiatan + LKPD + Asesmen ikut berubah!')});
 document.getElementById('btnPrintPdf').onclick=function(){generateModul(false);window.print()};
 document.getElementById('btnDownloadWord').onclick=function(){
  generateModul(false);
@@ -504,10 +518,9 @@ document.getElementById('btnDownloadWord').onclick=function(){
 };
 document.getElementById('btnCopyPrompt').onclick=function(){
  var d=getFormData(),cp=getCP(d);
- var prompt='Buatkan Modul Ajar Kurikulum Merdeka Berbasis Cinta (KBC) & Deep Learning.\nMadrasah: '+d.madrasah+'\nMapel: '+d.mapel+'\nFase/Kelas: '+d.fase+'/'+d.kelas+' Semester '+d.semester+'\nMateri: '+d.materi+'\nCP ('+cp.sumber+'): '+cp.teks+'\nUraian: '+d.uraian+'\nAlokasi: '+d.alokasi+'\nPENTING: Semua isi harus sinkron dengan mapel '+d.mapel+', jangan campur dengan mapel lain.';
+ var prompt='Buatkan Modul Ajar Kurikulum Merdeka Berbasis Cinta (KBC) & Deep Learning.\nMadrasah: '+d.madrasah+'\nMapel: '+d.mapel+'\nFase/Kelas: '+d.fase+'/'+d.kelas+' Semester '+d.semester+'\nMateri: '+d.materi+'\nModel: '+d.model+' (langkah, LKPD, dan asesmen harus sesuai sintaks model ini)\nCP ('+cp.sumber+'): '+cp.teks+'\nUraian: '+d.uraian+'\nAlokasi: '+d.alokasi+'\nPENTING: Semua isi harus sinkron dengan mapel '+d.mapel+', jangan campur dengan mapel lain.';
  navigator.clipboard.writeText(prompt).then(()=>showToast('📋 Prompt AI disalin!'));
 };
-/* INIT */
 renderHeaderImages();autoFillContoh();autoFillTanya();generateModul(false);
 </script>
 </body>
