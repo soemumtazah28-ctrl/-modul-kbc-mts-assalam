@@ -120,7 +120,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 <input type="file" id="inputLogoFile" class="hidden-file-input" accept="image/*">
 <input type="file" id="inputGateFile" class="hidden-file-input" accept="image/*">
 </header>
-<div class="sub-bar"><span>GENERATOR MODUL AJAR — KURIKULUM MERDEKA BERBASIS CINTA (KBC) &amp; DEEP LEARNING</span><span class="copyright">&copy; @khang popo &amp; AI Gemini</span></div>
+<div class="sub-bar"><span>GENERATOR MODUL AJAR — KURIKULUM MERDEKA BERBASIS CINTA (KBC) &amp; DEEP LEARNING</span><span class="copyright">&copy; @khang popo</span></div>
 <main class="main-workspace">
 <section class="panel form-panel"><div class="panel-header"><span>📝 FORMULIR INPUT DATA MODUL</span><span class="badge">Semua Mapel - Sinkron</span></div>
 <form class="form-body" id="modulForm">
@@ -535,7 +535,7 @@ function generateModul(notify){
  +'<div class="doc-section-title">P. Daftar Pustaka</div><ol class="doc-list">'+pustaka+'</ol>'
  +'<div class="doc-signature"><div class="sig-col">Mengetahui,<br>Kepala Madrasah<div class="sig-space"></div><div class="sig-name">'+esc(d.kepala)+'</div>'+(d.nipKepala?esc(d.nipKepala):'')+'</div>'
  +'<div class="sig-col">Lemahsugih, '+esc(tanggalPertemuan(d,0))+'<br>Guru Mata Pelajaran<div class="sig-space"></div><div class="sig-name">'+esc(d.guru)+'</div>'+(d.nipGuru?esc(d.nipGuru):'')+'</div></div>'
- +'<div class="doc-footer-copy">Modul Ajar '+esc(d.mapel)+' — '+esc(d.madrasah)+' | Kurikulum Berbasis Cinta (KBC) &amp; Deep Learning | &copy; @khang popo &amp; AI Gemini</div>';
+ +'<div class="doc-footer-copy">Modul Ajar '+esc(d.mapel)+' — '+esc(d.madrasah)+' | Kurikulum Berbasis Cinta (KBC) &amp; Deep Learning | &copy; @khang popo</div>';
  if(notify){simpanJejak();showToast('✅ Modul berhasil dibuat, sinkron mapel '+d.mapel+' & model '+d.model+'!')}
 }
 /* ===== JEJAK NAMA / MAPEL: TINGGAL KLIK ===== */
