@@ -168,8 +168,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
 </main>
 <div id="toast" class="toast">Berhasil!</div>
 <script>
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function rapiNama(s){return (s||'').trim().replace(/\s*,\s*/g,', ').replace(/\b\w/g,function(c){return c.toUpperCase()}).replace(/S\.pd/gi,'S.Pd').replace(/M\.pd/gi,'M.Pd').replace(/S\.pd\.i/gi,'S.Pd.I')}
-function rapiJudul(s){return (s||'').trim().replace(/\b\w/g,function(c){return c.toUpperCase()})}
+function rapiJudul(s){return (s||'').trim().replace(/\b\w/g,function(c){return c.toUpperCase()}).replace(/\bMts\b/g,'MTs').replace(/\bMi\b/g,'MI').replace(/\bMa\b/g,'MA').replace(/\bSmp\b/g,'SMP').replace(/\bSma\b/g,'SMA').replace(/\bSd\b/g,'SD')}
 function getChecked(name){return Array.from(document.querySelectorAll('input[name="'+name+'"]:checked')).map(el=>el.value)}
 function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 const DEFAULT_KEMENAG='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#e9f5ee" stroke="#0f5132" stroke-width="3"/><text x="50" y="56" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f5132">KEMENAG</text></svg>';
@@ -301,7 +302,7 @@ function acakKunci(soal){
  });
  return soal;
 }
-function buatSoalPG(d,contoh){
+  function buatSoalPG(d,contoh){
  var kat=kategoriMapel(d.mapel,d.materi),m=(d.materi+' '+d.uraian).toLowerCase(),kalimat=splitUraian(d.uraian);
  if(kat==='matematika'&&/bilangan bulat/.test(m)){
   return acakKunci([
@@ -369,11 +370,11 @@ function getModelDetail(d,contoh){
   lkpd:['Produk/karya apa yang akan kelompokmu buat tentang '+esc(d.materi)+'?','Tuliskan alat, bahan, dan langkah pembuatannya!','Tuliskan jadwal dan pembagian tugas tiap anggota!','Tuliskan hasil akhir produk dan manfaatnya!'],
   asesmen:'Produk/karya proyek, presentasi produk, dan laporan proses pengerjaan.'};
  if(m.indexOf('Discovery')>-1)return{
-  inti:['<b>Stimulasi:</b> Guru memberi rangsangan berupa contoh: '+esc(contoh),'<b>Identifikasi Masalah:</b> Peserta didik mengidentifikasi hal yang ingin diketahui.','<b>Pengumpulan data:[STRIPPED] Peserta didik mengamati dan mengumpulkan data dari materi '+esc(d.materi)+'.','<b>Pengolahan data:[STRIPPED] Kelompok mengolah data dan menemukan pola/konsep.','<b>Pembuktian:</b> Kelompok membuktikan temuannya dengan contoh lain.','<b>Menarik Kesimpulan:</b> Peserta didik menyimpulkan konsep dengan bahasa sendiri.'],
+  inti:['<b>Stimulasi:</b> Guru memberi rangsangan berupa contoh: '+esc(contoh),'<b>Identifikasi Masalah:</b> Peserta didik mengidentifikasi hal yang ingin diketahui.','<b>Pengumpulan Data:</b> Peserta didik mengamati dan mengumpulkan data dari materi '+esc(d.materi)+'.','<b>Pengolahan Data:</b> Kelompok mengolah data dan menemukan pola/konsep.','<b>Pembuktian:</b> Kelompok membuktikan temuannya dengan contoh lain.','<b>Menarik Kesimpulan:</b> Peserta didik menyimpulkan konsep dengan bahasa sendiri.'],
   lkpd:['Apa yang kamu amati dari contoh yang diberikan guru?','Tuliskan dugaan/temuan sementaramu tentang '+esc(d.materi)+'!','Buktikan dugaanmu dengan data/contoh dari uraian materi!','Tuliskan kesimpulan penemuan kelompokmu!'],
   asesmen:'Lembar penemuan, kesimpulan konsep, dan presentasi hasil penemuan.'};
  if(m.indexOf('Inquiry')>-1)return{
-  inti:['<b>Orientasi:</b> Guru mengondisikan peserta didik siap menyelidiki '+esc(d.materi)+'.','<b>Merumuskan Masalah:</b> Peserta didik membuat pertanyaan penyelidikan.','<b>Hipotesis:</b> Peserta didik membuat jawaban sementara.','<b>Mengumpulkan data:[STRIPPED] Peserta didik mencari data dari pengamatan dan sumber belajar.','<b>Menguji Hipotesis:</b> Data dibandingkan dengan hipotesis.','<b>Kesimpulan:</b> Peserta didik menarik kesimpulan penyelidikan.'],
+  inti:['<b>Orientasi:</b> Guru mengondisikan peserta didik siap menyelidiki '+esc(d.materi)+'.','<b>Merumuskan Masalah:</b> Peserta didik membuat pertanyaan penyelidikan.','<b>Hipotesis:</b> Peserta didik membuat jawaban sementara.','<b>Mengumpulkan Data:</b> Peserta didik mencari data dari pengamatan dan sumber belajar.','<b>Menguji Hipotesis:</b> Data dibandingkan dengan hipotesis.','<b>Kesimpulan:</b> Peserta didik menarik kesimpulan penyelidikan.'],
   lkpd:['Tuliskan rumusan masalah/pertanyaan penyelidikan kelompokmu!','Tuliskan hipotesis (jawaban sementara) kalian!','Tuliskan data yang kalian kumpulkan!','Apakah hipotesis terbukti? Tuliskan kesimpulan penyelidikan!'],
   asesmen:'Laporan penyelidikan: rumusan masalah, hipotesis, data, dan kesimpulan.'};
  if(m.indexOf('Cooperative')>-1)return{
@@ -398,7 +399,7 @@ function getFormData(){
   tahun:val('tahunAjaran')||'2026/2027',alokasi:val('alokasiWaktu')||'2 JP x 40 Menit',
   jp:parseInt(val('jpPerPertemuan'))||2,model:val('modelPembelajaran'),metode:val('metodePembelajaran'),
   tgl:[val('tglP1'),val('tglP2'),val('tglP3')],
-  materi:val('materiPokok')||'Materi Pokok',uraian:val('uraianMateri'),
+  materi:rapiJudul(val('materiPokok'))||'Materi Pokok',uraian:val('uraianMateri'),
   contoh:val('contohNyata'),pemantik:val('pertanyaanPemantik'),
   sumberBelajar:val('sumberBelajar'),saranaPrasarana:val('saranaPrasarana'),
   kbc:getChecked('kbc'),dl:getChecked('dl')
@@ -490,7 +491,7 @@ function generateModul(notify){
  var kunci=soal.map(function(s,i){return(i+1)+'. '+'ABCD'[s.kunci]}).join(' &nbsp;|&nbsp; ');
  var glos=getGlosarium(d).map(g=>'<tr><td>'+esc(g[0])+'</td><td>'+esc(g[1])+'</td></tr>').join('');
  var pustaka=getPustaka(d).map(p=>'<li>'+esc(p)+'</li>').join('');
- var pengawasRow=d.pengawas?'<tr><td>Pengawas Madrasah</td><td>'+esc(d.pengawas)+(d.nipPengawas?' ('+esc(d.nipPengawas)+')':'')+'</td></tr>':'';
+ var pengawasRow=d.pengawas?'<tr><td>Pengawas Madrasah</td><td>'+esc(d.pengawas)+(d.nipPengawas?'<br>'+esc(d.nipPengawas):'')+'</td></tr>':'';
 
  document.getElementById('paperA4').innerHTML=
  '<div class="cover-page"><div class="cover-logos"><div class="doc-kop-logo">'+logoHTML(imgKemenag,DEFAULT_KEMENAG,'Kemenag')+'</div><div class="doc-kop-logo">'+logoHTML(imgLogo,DEFAULT_LOGO,'Madrasah')+'</div></div>'
@@ -506,8 +507,8 @@ function generateModul(notify){
  +'<tr><td>Alokasi Waktu</td><td>'+esc(d.alokasi)+' ('+jml+' Pertemuan)</td></tr>'
  +'<tr><td>Model Pembelajaran</td><td>'+esc(d.model)+'</td></tr>'
  +'<tr><td>Tahun Ajaran</td><td>'+esc(d.tahun)+'</td></tr>'
- +'<tr><td>Guru Pengampu</td><td>'+esc(d.guru)+(d.nipGuru?'<br>'+esc(d.nipGuru)+'':'')+'</td></tr>'
- +'<tr><td>Kepala Madrasah</td><td>'+esc(d.kepala)+(d.nipKepala?'<br>'+esc(d.nipKepala)+'':'')+'</td></tr>'+pengawasRow+'</table>'
+ +'<tr><td>Guru Pengampu</td><td>'+esc(d.guru)+(d.nipGuru?'<br>'+esc(d.nipGuru):'')+'</td></tr>'
+ +'<tr><td>Kepala Madrasah</td><td>'+esc(d.kepala)+(d.nipKepala?'<br>'+esc(d.nipKepala):'')+'</td></tr>'+pengawasRow+'</table>'
  +'<div class="doc-section-title">B. Capaian Pembelajaran (CP)</div><div class="doc-box"><p>'+esc(cp.teks)+'</p><p><i>Sumber CP: '+esc(cp.sumber)+'.</i></p></div>'
  +'<div class="doc-section-title">C. Alur Tujuan Pembelajaran (ATP)</div><div class="doc-box"><p>'+esc(getATP(d))+'</p></div>'
  +'<div class="doc-section-title">D. Tujuan Pembelajaran (TP)</div><ol class="doc-list">'+tp.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>'
