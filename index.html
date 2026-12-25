@@ -388,10 +388,10 @@ function val(id){var el=document.getElementById(id);return el?el.value.trim():''
 function getFormData(){
  return{
   madrasah:val('namaMadrasah')||'MTs Assalam Lemahsugih',
-  guru:val('namaGuru')||'........................................',nipGuru:val('nipGuru'),
-  kepala:val('namaKepala')||'........................................',nipKepala:val('nipKepala'),
-  pengawas:val('namaPengawas'),nipPengawas:val('nipPengawas'),
-  mapel:val('mataPelajaran')||'Fiqih',semester:val('semester'),fase:val('fase'),kelas:val('kelas'),
+  guru:rapiNama(val('namaGuru'))||'........................................',nipGuru:val('nipGuru'),
+  kepala:rapiNama(val('namaKepala'))||'........................................',nipKepala:val('nipKepala'),
+  pengawas:rapiNama(val('namaPengawas')),nipPengawas:val('nipPengawas'),
+  mapel:rapiJudul(val('mataPelajaran'))||'Fiqih',semester:val('semester'),fase:val('fase'),kelas:val('kelas'),
   sumberCP:(document.querySelector('input[name="sumberCP"]:checked')||{}).value||'otomatis',
   cpManual:val('cpManual'),
   tahun:val('tahunAjaran')||'2026/2027',alokasi:val('alokasiWaktu')||'2 JP x 40 Menit',
