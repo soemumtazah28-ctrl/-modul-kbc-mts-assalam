@@ -617,7 +617,7 @@ document.getElementById('btnDownloadWord').onclick=function(){
  generateModul(false);
  var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="UTF-8"><style>body{font-family:"Times New Roman",serif;font-size:11.5pt}table{border-collapse:collapse;width:100%}td,th{border:1px solid #444;padding:5px}</style></head><body>'+document.getElementById('paperA4').innerHTML+'</body></html>';
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/msword'}));
- a.download='Modul Ajar - '+getFormData().mapel+' - '+getFormData().materi+'.doc';a.click();showToast('📄 File Word diunduh!');
+ a.download='Modul Ajar - '+getFormData().mapel+' - Kelas '+getFormData().kelas+' - '+getFormData().materi+'.doc';a.click();showToast('📄 File Word diunduh!');
 };
 document.getElementById('btnCopyPrompt').onclick=function(){
  var d=getFormData(),cp=getCP(d);
