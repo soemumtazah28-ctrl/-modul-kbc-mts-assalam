@@ -574,7 +574,7 @@ document.getElementById('modulForm').addEventListener('change',simpanForm);
 muatForm();
   document.getElementById('btnKosongkan').onclick=function(){
  if(!confirm('Kosongkan isian materi? Nama madrasah, guru, kepala, pengawas tetap disimpan.'))return;
- var simpan=['namaMadrasah','kota','alamat','namaGuru','nipGuru','namaKepala','nipKepala','namaPengawas','nipPengawas','tahunAjaran'];
+var simpan=['namaMadrasah','kota','alamat','namaGuru','nipGuru','namaKepala','nipKepala','namaPengawas','nipPengawas','tahunAjaran','fase','kelas','semester','mataPelajaran'];
  document.querySelectorAll('#modulForm input,#modulForm select,#modulForm textarea').forEach(function(el){
   if(simpan.indexOf(el.id)>-1)return;
   if(el.type==='checkbox'||el.type==='radio'){el.checked=el.defaultChecked}
