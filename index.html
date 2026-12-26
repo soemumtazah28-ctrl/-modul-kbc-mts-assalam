@@ -554,6 +554,24 @@ var JEJAK_FIELDS=[
  {id:'namaPengawas',key:'jejakPengawas',pasangan:'nipPengawas'},
  {id:'mataPelajaran',key:'jejakMapel'}
 ];
+  function simpanForm(){
+ var o={};
+ document.querySelectorAll('#modulForm input,#modulForm select,#modulForm textarea').forEach(function(el){
+  if(el.type==='checkbox'||el.type==='radio'){o[el.name+'|'+el.value]=el.checked}
+  else if(el.id){o[el.id]=el.value}
+ });
+ try{localStorage.setItem('formModul',JSON.stringify(o))}catch(e){}
+}
+function muatForm(){
+ var o;try{o=JSON.parse(localStorage.getItem('formModul')||'{}')}catch(e){return}
+ document.querySelectorAll('#modulForm input,#modulForm select,#modulForm textarea').forEach(function(el){
+  if(el.type==='checkbox'||el.type==='radio'){var k=el.name+'|'+el.value;if(k in o)el.checked=o[k]}
+  else if(el.id&&el.id in o){el.value=o[el.id]}
+ });
+}
+document.getElementById('modulForm').addEventListener('input',simpanForm);
+document.getElementById('modulForm').addEventListener('change',simpanForm);
+muatForm();
 function ambilJejak(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}
 function pasangJejak(){
  JEJAK_FIELDS.forEach(function(f){
