@@ -572,6 +572,17 @@ function muatForm(){
 document.getElementById('modulForm').addEventListener('input',simpanForm);
 document.getElementById('modulForm').addEventListener('change',simpanForm);
 muatForm();
+  document.getElementById('btnKosongkan').onclick=function(){
+ if(!confirm('Kosongkan isian materi? Nama madrasah, guru, kepala, pengawas tetap disimpan.'))return;
+ var simpan=['namaMadrasah','kota','alamat','namaGuru','nipGuru','namaKepala','nipKepala','namaPengawas','nipPengawas','tahunAjaran'];
+ document.querySelectorAll('#modulForm input,#modulForm select,#modulForm textarea').forEach(function(el){
+  if(simpan.indexOf(el.id)>-1)return;
+  if(el.type==='checkbox'||el.type==='radio'){el.checked=el.defaultChecked}
+  else if(el.tagName==='SELECT'){el.selectedIndex=0}
+  else{el.value=''}
+ });
+ simpanForm();generateModul(false);showToast('🗑 Isian dikosongkan');
+};
 function ambilJejak(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}
 function pasangJejak(){
  JEJAK_FIELDS.forEach(function(f){
