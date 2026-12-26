@@ -392,6 +392,7 @@ function val(id){var el=document.getElementById(id);return el?el.value.trim():''
 function getFormData(){
  return{
   madrasah:val('namaMadrasah')||'MTs Assalam Lemahsugih',
+   kota:val('kota')||'Lemahsugih',
   guru:rapiNama(val('namaGuru'))||'........................................',nipGuru:val('nipGuru'),
   kepala:rapiNama(val('namaKepala'))||'........................................',nipKepala:val('nipKepala'),
   pengawas:rapiNama(val('namaPengawas')),nipPengawas:val('nipPengawas'),
@@ -536,7 +537,7 @@ function generateModul(notify){
  +'<div class="doc-section-title">O. Glosarium</div><table class="doc-table"><tr><th>Istilah</th><th>Pengertian</th></tr>'+glos+'</table>'
  +'<div class="doc-section-title">P. Daftar Pustaka</div><ol class="doc-list">'+pustaka+'</ol>'
  +'<div class="doc-signature"><div class="sig-col">Mengetahui,<br>Kepala Madrasah<div class="sig-space"></div><div class="sig-name">'+esc(d.kepala)+'</div>'+(d.nipKepala?esc(d.nipKepala):'')+'</div>'
- +'<div class="sig-col">Lemahsugih, '+esc(tanggalPertemuan(d,0))+'<br>Guru Mata Pelajaran<div class="sig-space"></div><div class="sig-name">'+esc(d.guru)+'</div>'+(d.nipGuru?esc(d.nipGuru):'')+'</div></div>'
+ +'<div class="sig-col">'+ esc(d.kota)+', '+esc(tanggalPertemuan(d,0))+'<br>Guru Mata Pelajaran<div class="sig-space"></div><div class="sig-name">'+esc(d.guru)+'</div>'+(d.nipGuru?esc(d.nipGuru):'')+'</div></div>'
  +'<div class="doc-footer-copy">Modul Ajar '+esc(d.mapel)+' — '+esc(d.madrasah)+' | Kurikulum Berbasis Cinta (KBC) &amp; Deep Learning | &copy; @khang popo</div>';
  if(notify){simpanJejak();showToast('✅ Modul berhasil dibuat, sinkron mapel '+d.mapel+' & model '+d.model+'!')}
 }
