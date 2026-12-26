@@ -506,6 +506,7 @@ function generateModul(notify){
  +'<div class="doc-kop"><div class="doc-kop-logo">'+logoHTML(imgKemenag,DEFAULT_KEMENAG,'Kemenag')+'</div><div class="doc-kop-text"><div class="instansi">Kementerian Agama Republik Indonesia</div><div class="madrasah-name">'+esc(d.madrasah)+'</div>'+(d.alamat?'<div style="font-size:9.5pt">'+esc(d.alamat)+'</div>':'')+'<div class="judul-dokumen">MODUL AJAR '+esc(d.mapel.toUpperCase())+' — '+esc(d.fase.toUpperCase())+' / '+esc(d.kelas.toUpperCase())+'</div></div><div class="doc-kop-logo">'+logoHTML(imgLogo,DEFAULT_LOGO,'Madrasah')+'</div></div>'
  +'<div class="doc-section-title">A. Identitas Modul</div><table class="doc-table info-table">'
  +'<tr><td>Nama Madrasah</td><td>'+esc(d.madrasah)+'</td></tr>'
+   +(d.alamat?'<tr><td>Alamat</td><td>'+esc(d.alamat)+'</td></tr>':'')
  +'<tr><td>Mata Pelajaran</td><td>'+esc(d.mapel)+'</td></tr>'
  +'<tr><td>Fase / Kelas / Semester</td><td>'+esc(d.fase)+' / '+esc(d.kelas)+' / '+esc(d.semester)+'</td></tr>'
  +'<tr><td>Materi Pokok</td><td>'+esc(d.materi)+'</td></tr>'
