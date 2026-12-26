@@ -586,7 +586,13 @@ var simpan=['namaMadrasah','kota','alamat','namaGuru','nipGuru','namaKepala','ni
   document.getElementById('btnEkspor').onclick=function(){simpanForm();var b=new Blob([localStorage.getItem('formModul')||'{}'],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='cadangan-modul.json';a.click();showToast('💾 Cadangan diunduh!');};
 document.getElementById('btnImpor').onclick=function(){document.getElementById('fileImpor').click();};
 document.getElementById('fileImpor').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{JSON.parse(r.result);localStorage.setItem('formModul',r.result);muatForm();generateModul(false);showToast('📂 Cadangan dipulihkan!');}catch(x){alert('File cadangan tidak valid');}};r.readAsText(f);e.target.value='';};
-function ambilJejak(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}
+function ambilRiwayat(){try{return JSON.parse(localStorage.getItem('riwayatModul')||'[]');}catch(e){return[];}}
+function tampilRiwayat(){var s=document.getElementById('riwayat');var r=ambilRiwayat();s.innerHTML='<option value="">📚 Riwayat Materi ('+r.length+' tersimpan)</option>';r.forEach(function(x,i){var o=document.createElement('option');o.value=i;o.textContent=x.judul;s.appendChild(o);});}
+function simpanRiwayat(){simpanForm();var d=JSON.parse(localStorage.getItem('formModul')||'{}');var f=getFormData();if(!f.materi)return;var judul=f.mapel+' - '+f.kelas+' - '+f.materi;var r=ambilRiwayat().filter(function(x){return x.judul!==judul;});r.unshift({judul:judul,data:d});localStorage.setItem('riwayatModul',JSON.stringify(r.slice(0,30)));tampilRiwayat();}
+document.querySelector('form').addEventListener('submit',function(){setTimeout(simpanRiwayat,300);});
+document.getElementById('riwayat').onchange=function(){if(this.value==='')return;var x=ambilRiwayat()[this.value];if(!x)return;localStorage.setItem('formModul',JSON.stringify(x.data));muatForm();generateModul(false);showToast('📚 '+x.judul);};
+document.getElementById('btnHapusRiwayat').onclick=function(){var s=document.getElementById('riwayat');if(s.value===''){alert('Pilih dulu riwayatnya');return;}var r=ambilRiwayat();r.splice(s.value,1);localStorage.setItem('riwayatModul',JSON.stringify(r));tampilRiwayat();showToast('🗑 Riwayat dihapus');};
+tampilRiwayat();function ambilJejak(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}
 function pasangJejak(){
  JEJAK_FIELDS.forEach(function(f){
   var input=document.getElementById(f.id);if(!input)return;
