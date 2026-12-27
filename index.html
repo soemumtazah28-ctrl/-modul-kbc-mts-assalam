@@ -591,7 +591,7 @@ function simpanRiwayat(){simpanForm();var d=JSON.parse(localStorage.getItem('for
 document.querySelector('form').addEventListener('submit',function(){setTimeout(simpanRiwayat,300);});
 document.getElementById('riwayat').onchange=function(){if(this.value==='')return;var x=ambilRiwayat()[this.value];if(!x)return;localStorage.setItem('formModul',JSON.stringify(x.data));muatForm();generateModul(false);showToast('📚 '+x.judul);};
 document.getElementById('btnHapusRiwayat').onclick=function(){var s=document.getElementById('riwayat');if(s.value===''){alert('Pilih dulu riwayatnya');return;}var r=ambilRiwayat();r.splice(s.value,1);localStorage.setItem('riwayatModul',JSON.stringify(r));tampilRiwayat();showToast('🗑 Riwayat dihapus');};
-tampilRiwayat();function ambilJejak(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}
+tampilRiwayat();document.getElementById('btnMateriBaru').onclick=function(){['materiPokok','uraianMateri','contohNyata','pertanyaanPemantik','tglP1','tglP2','tglP3'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});document.getElementById('riwayat').value='';simpanForm();document.getElementById('materiPokok').focus();showToast('➕ Siap materi baru');};function ambilJejak(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}
 function pasangJejak(){
  JEJAK_FIELDS.forEach(function(f){
   var input=document.getElementById(f.id);if(!input)return;
