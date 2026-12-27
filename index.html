@@ -324,6 +324,44 @@ function acakKunci(soal){
   {t:'🎸 Alat musik gitar dimainkan dengan cara...',opsi:['Dipetik','Ditiup','Dipukul','Digesek'],kunci:0},
   {t:'Motif batik yang terkenal dari Yogyakarta adalah...',opsi:['Parang','Songket','Ulos','Tenun ikat'],kunci:0}];
  soal=soal.concat(ekstra);
+   ekstra=[];
+ if(/hatur nuhun|Undak usuk/.test(gabung))ekstra=[
+  {t:'Basa Sundana “sekolah” nyaeta...',opsi:['Sakola','Imah','Pasar','Kantor'],kunci:0},
+  {t:'Kecap “wilujeng sumping” hartina...',opsi:['Selamat datang','Selamat pagi','Terima kasih','Sampai jumpa'],kunci:0},
+  {t:'Pupuh teh kaasup kana karya sastra Sunda wangun...',opsi:['Puisi','Dongeng','Novel','Drama'],kunci:0}];
+ else if(/English word|Good morning/.test(gabung))ekstra=[
+  {t:'I ___ to school every day.',opsi:['go','goes','going','gone'],kunci:0},
+  {t:'The English word for “kucing” is...',opsi:['Cat','Dog','Bird','Fish'],kunci:0},
+  {t:'How many days are there in a week?',opsi:['Seven','Five','Six','Eight'],kunci:0}];
+ else if(/Ide pokok|Kata baku/.test(gabung))ekstra=[
+  {t:'Kalimat yang menggunakan huruf kapital dengan benar adalah...',opsi:['Ani pergi ke Bandung.','ani pergi ke bandung.','Ani pergi ke bandung.','ANI PERGI KE BANDUNG.'],kunci:0},
+  {t:'Sinonim kata “senang” adalah...',opsi:['Gembira','Sedih','Marah','Takut'],kunci:0},
+  {t:'Antonim kata “tinggi” adalah...',opsi:['Rendah','Besar','Panjang','Lebar'],kunci:0}];
+ else if(/Fotosintesis|Satuan gaya/.test(gabung))ekstra=[
+  {t:'Alat untuk mengukur suhu adalah...',opsi:['Termometer','Barometer','Amperemeter','Speedometer'],kunci:0},
+  {t:'Hewan yang mengalami metamorfosis sempurna adalah...',opsi:['Kupu-kupu','Ayam','Kucing','Ikan'],kunci:0},
+  {t:'Sumber energi utama bagi bumi adalah...',opsi:['Matahari','Bulan','Bintang','Api'],kunci:0}];
+ else if(/Proklamasi kemerdekaan|Ibu kota negara/.test(gabung))ekstra=[
+  {t:'Benua terbesar di dunia adalah...',opsi:['Asia','Afrika','Eropa','Amerika'],kunci:0},
+  {t:'Pahlawan yang dikenal sebagai Bapak Pendidikan Nasional adalah...',opsi:['Ki Hajar Dewantara','Soekarno','Mohammad Hatta','Jenderal Sudirman'],kunci:0},
+  {t:'Kebutuhan yang harus dipenuhi untuk hidup disebut kebutuhan...',opsi:['Primer','Sekunder','Tersier','Mewah'],kunci:0}];
+ else if(/Sila pertama Pancasila|Musyawarah/.test(gabung))ekstra=[
+  {t:'Jumlah sila dalam Pancasila ada...',opsi:['5','4','6','3'],kunci:0},
+  {t:'Lambang negara Indonesia adalah...',opsi:['Garuda Pancasila','Bendera Merah Putih','Pohon Beringin','Bintang'],kunci:0},
+  {t:'Sikap yang sesuai sila ketiga Pancasila adalah...',opsi:['Menjaga persatuan','Mementingkan diri sendiri','Memaksakan kehendak','Membeda-bedakan teman'],kunci:0}];
+ else if(/sepak bola|Pemanasan/.test(gabung))ekstra=[
+  {t:'🏐 Permainan bola voli dimainkan oleh ... pemain dalam satu tim.',opsi:['6','5','11','7'],kunci:0},
+  {t:'Gerakan berguling ke depan dalam senam lantai disebut...',opsi:['Roll depan','Roll belakang','Kayang','Sikap lilin'],kunci:0},
+  {t:'Makanan bergizi seimbang mengandung...',opsi:['Karbohidrat, protein, vitamin','Gula saja','Lemak saja','Garam saja'],kunci:0}];
+ else if(/memasukkan data ke komputer|Otak dari komputer/.test(gabung))ekstra=[
+  {t:'Perangkat lunak pengolah kata adalah...',opsi:['Microsoft Word','Microsoft Excel','Paint','Browser'],kunci:0},
+  {t:'Tombol untuk menghapus karakter di sebelah kiri kursor adalah...',opsi:['Backspace','Enter','Shift','Caps Lock'],kunci:0},
+  {t:'Data yang disimpan dalam komputer disebut...',opsi:['File','Folder saja','Monitor','Kabel'],kunci:0}];
+ else if(/Algoritma|Kecerdasan Artifisial dalam kehidupan/.test(gabung))ekstra=[
+  {t:'Simbol belah ketupat ◆ dalam flowchart artinya...',opsi:['Keputusan / percabangan','Mulai','Proses','Selesai'],kunci:0},
+  {t:'Kode: for i in range(3): print(i). Angka yang dicetak adalah...',opsi:['0, 1, 2','1, 2, 3','0, 1, 2, 3','3 saja'],kunci:0},
+  {t:'Tempat menyimpan data dalam program disebut...',opsi:['Variabel','Algoritma','Flowchart','Loop'],kunci:0}];
+ soal=soal.concat(ekstra);
    soal.sort(function(){return Math.random()-0.5});
    if(soal.length>5)soal=soal.slice(0,5);
  var pola=['A','B','C','D','ABCD'[Math.floor(Math.random()*4)]].sort(function(){return Math.random()-0.5});
