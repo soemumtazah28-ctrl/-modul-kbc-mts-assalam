@@ -324,6 +324,46 @@ function acakKunci(soal){
   {t:'(HOTS) Kelompok bilangan yang merupakan tripel Pythagoras adalah...',opsi:[a+', '+b+', '+c,a+', '+b+', '+(c+1),'2, 3, 4','4, 5, 6'],kunci:0}
  ]);
 }
+    if(/lingkaran/i.test(d.materi)){
+ var rr=[7,14,21][Math.floor(Math.random()*3)],K=2*22/7*rr,L=22/7*rr*rr;
+ return acakKunci([
+  {t:'Jari-jari lingkaran '+rr+' cm. Kelilingnya adalah... (π=22/7)',opsi:[K+' cm',(K/2)+' cm',(K+rr)+' cm',(L)+' cm'],kunci:0},
+  {t:'Jari-jari lingkaran '+rr+' cm. Luasnya adalah... (π=22/7)',opsi:[L+' cm²',K+' cm²',(L/2)+' cm²',(L+K)+' cm²'],kunci:0},
+  {t:'Diameter lingkaran '+(rr*2)+' cm. Jari-jarinya adalah...',opsi:[rr+' cm',(rr*2)+' cm',(rr+7)+' cm',(rr*4)+' cm'],kunci:0},
+  {t:'Rumus keliling lingkaran yang benar adalah...',opsi:['K = 2 x π x r','K = π x r²','K = π x d²','K = 2 x π x r²'],kunci:0},
+  {t:'(HOTS) Roda berjari-jari '+rr+' cm berputar 10 kali. Jarak yang ditempuh roda adalah... (π=22/7)',opsi:[(K*10)+' cm',(K*5)+' cm',(L*10)+' cm',(K+10)+' cm'],kunci:0}
+ ]);
+}
+if(/persamaan linear|spldv|aljabar/i.test(d.materi)){
+ var x=2+Math.floor(Math.random()*9),a=2+Math.floor(Math.random()*8),bb=3+Math.floor(Math.random()*10);
+ return acakKunci([
+  {t:'Nilai x dari x + '+bb+' = '+(x+bb)+' adalah...',opsi:[x,x+bb,x+1,bb],kunci:0},
+  {t:'Nilai x dari '+a+'x = '+(a*x)+' adalah...',opsi:[x,a,x+2,a+x],kunci:0},
+  {t:'Nilai x dari '+a+'x + '+bb+' = '+(a*x+bb)+' adalah...',opsi:[x,x+1,bb,a],kunci:0},
+  {t:'(HOTS) Umur Ani '+a+' tahun lebih tua dari Budi. Jumlah umur mereka '+(2*x+a)+' tahun. Umur Budi adalah...',opsi:[x+' tahun',(x+a)+' tahun',(x+2)+' tahun',a+' tahun'],kunci:0},
+  {t:'Bentuk '+a+'x + '+bb+' , yang disebut variabel adalah...',opsi:['x',a,bb,a+'x'],kunci:0}
+ ]);
+}
+if(/statistika|mean|median|modus|peluang/i.test(d.materi)){
+ var d1=4+Math.floor(Math.random()*5),data=[d1,d1+2,d1+2,d1+4,d1+7],mean=(data[0]+data[1]+data[2]+data[3]+data[4])/5;
+ return acakKunci([
+  {t:'Data: '+data.join(', ')+'. Nilai rata-rata (mean) data tersebut adalah...',opsi:[mean,mean+1,data[2],data[4]],kunci:0},
+  {t:'Data: '+data.join(', ')+'. Median data tersebut adalah...',opsi:[data[2],data[0],data[4],mean],kunci:0},
+  {t:'Data: '+data.join(', ')+'. Modus data tersebut adalah...',opsi:[data[1],data[0],data[3],data[4]],kunci:0},
+  {t:'Sebuah dadu dilempar sekali. Peluang muncul mata dadu genap adalah...',opsi:['3/6','2/6','1/6','6/6'],kunci:0},
+  {t:'(HOTS) Data: '+data.join(', ')+'. Selisih data terbesar dan terkecil adalah...',opsi:[(data[4]-data[0]),data[4],data[0],(data[3]-data[0])],kunci:0}
+ ]);
+}
+if(/kecepatan|massa jenis|gerak|glb/i.test(d.materi)){
+ var v=[5,10,15,20][Math.floor(Math.random()*4)],tt=2+Math.floor(Math.random()*8),s=v*tt,vol=[2,4,5,10][Math.floor(Math.random()*4)],rho=[2,3,5,8][Math.floor(Math.random()*4)],m=rho*vol;
+ return acakKunci([
+  {t:'Benda menempuh jarak '+s+' m dalam waktu '+tt+' sekon. Kecepatannya adalah...',opsi:[v+' m/s',(v+5)+' m/s',s+' m/s',tt+' m/s'],kunci:0},
+  {t:'Benda bergerak '+v+' m/s selama '+tt+' sekon. Jarak yang ditempuh adalah...',opsi:[s+' m',(s+v)+' m',(v+tt)+' m',(s-tt)+' m'],kunci:0},
+  {t:'Massa benda '+m+' gram, volumenya '+vol+' cm³. Massa jenisnya adalah...',opsi:[rho+' g/cm³',(rho+1)+' g/cm³',m+' g/cm³',vol+' g/cm³'],kunci:0},
+  {t:'Rumus kecepatan yang benar adalah...',opsi:['v = s / t','v = s x t','v = t / s','v = s + t'],kunci:0},
+  {t:'(HOTS) Sepeda bergerak '+v+' m/s. Dalam '+tt+' sekon, sepeda menempuh...',opsi:[s+' m',(s*2)+' m',(v*2)+' m',(s-10)+' m'],kunci:0}
+ ]);
+}
     var L1=ambilLabel(d.uraian,'Pengertian'),L2=ambilLabel(d.uraian,'Contoh'),L3=ambilLabel(d.uraian,'Alasan'),L4=ambilLabel(d.uraian,'Pengamalan');
 if(L1&&L2&&L3&&L4)return acakKunci([
  {t:'Pengertian '+d.materi+' yang benar adalah...',opsi:[L1,L2,L3,L4],kunci:0},
