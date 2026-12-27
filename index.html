@@ -561,7 +561,7 @@ var JEJAK_FIELDS=[
   if(el.type==='checkbox'||el.type==='radio'){o[el.name+'|'+el.value]=el.checked}
   else if(el.id){o[el.id]=el.value}
  });
- try{localStorage.setItem('formModul',JSON.stringify(o))}catch(e){}
+  try{localStorage.setItem('formModul',JSON.stringify(o));var s=document.getElementById('statusSimpan');if(s)s.textContent='✓ Tersimpan '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}catch(e){}
 }
 function muatForm(){
  var o;try{o=JSON.parse(localStorage.getItem('formModul')||'{}')}catch(e){return}
