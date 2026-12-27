@@ -365,6 +365,11 @@ if(L1&&L2&&L3&&L4)return acakKunci([
 }
 function buatEssay(d,contoh,pemantik){
  var kat=kategoriMapel(d.mapel,d.materi);
+  var E1=ambilLabel(d.uraian,'Pengertian'),E2=ambilLabel(d.uraian,'Contoh'),E3=ambilLabel(d.uraian,'Alasan'),E4=ambilLabel(d.uraian,'Pengamalan');
+if(E1&&E2&&E3&&E4)return[
+ '(Pemahaman) Jelaskan pengertian '+d.materi+' dengan bahasamu sendiri!',
+ '(Aplikasi / Analisis) Perhatikan contoh berikut: '+E2+' Jelaskan mengapa contoh tersebut sesuai dengan materi '+d.materi+' dan apa alasannya!',
+ '(Refleksi / Kreasi) Setelah mempelajari '+d.materi+', penerapan apa yang akan kamu lakukan dalam kehidupan sehari-hari? Kaitkan dengan nilai cinta (KBC)!'];
   if(/asmaul husna/i.test(d.materi))return[
  '(Pemahaman) Jelaskan arti Al-Alim, As-Sami\', Al-Bashir, dan Al-Khabir dengan bahasamu sendiri!',
  '(Aplikasi / Analisis) Berikan 2 contoh perilaku siswa yang menunjukkan keyakinan bahwa Allah Maha Mendengar dan Maha Melihat! Jelaskan kaitannya dengan As-Sami\' dan Al-Bashir.',
