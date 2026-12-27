@@ -298,6 +298,7 @@ function getTP(d){
 }
 function getATP(d){var tp=getTP(d);return tp.map((t,i)=>'TP '+(i+1)+': '+t).join(' ')}
 function acakKunci(soal){
+   soal.sort(function(){return Math.random()-0.5});
  var pola=['B','C','A','D','B'];
  soal.forEach(function(s,i){
   var benar=s.opsi[s.kunci],salah=s.opsi.filter((_,j)=>j!==s.kunci);
