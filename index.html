@@ -352,6 +352,10 @@ function acakKunci(soal){
 }
 function buatEssay(d,contoh,pemantik){
  var kat=kategoriMapel(d.mapel,d.materi);
+  if(/asmaul husna/i.test(d.materi))return[
+ '(Pemahaman) Jelaskan arti Al-Alim, As-Sami\', Al-Bashir, dan Al-Khabir dengan bahasamu sendiri!',
+ '(Aplikasi / Analisis) Berikan 2 contoh perilaku siswa yang menunjukkan keyakinan bahwa Allah Maha Mendengar dan Maha Melihat! Jelaskan kaitannya dengan As-Sami\' dan Al-Bashir.',
+ '(Refleksi / Kreasi) Setelah mempelajari Asmaul Husna ini, sikap apa yang akan kamu biasakan agar selalu berhati-hati dalam berkata dan berbuat? Kaitkan dengan nilai cinta (KBC)!'];
  if(kat==='matematika'&&/bilangan bulat/i.test(d.materi+' '+d.uraian)){
   return[
    '(Pemahaman) Jelaskan dengan bahasamu sendiri apa yang dimaksud dengan bilangan bulat positif dan negatif! Berikan masing-masing 2 contohnya.',
