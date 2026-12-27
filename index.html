@@ -313,6 +313,17 @@ function acakKunci(soal){
 }
   function buatSoalPG(d,contoh){
  var kat=kategoriMapel(d.mapel,d.materi),m=(d.materi+' '+d.uraian).toLowerCase(),kalimat=splitUraian(d.uraian);
+    if(/pitagoras|pythagoras/i.test(d.materi)){
+ var trip=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]];
+ var tr=trip[Math.floor(Math.random()*trip.length)],a=tr[0],b=tr[1],c=tr[2];
+ return acakKunci([
+  {t:'Segitiga siku-siku sisi tegaknya '+a+' cm dan '+b+' cm. Panjang sisi miringnya adalah...',opsi:[c+' cm',(c+1)+' cm',(a+b)+' cm',(c-1)+' cm'],kunci:0},
+  {t:'Sisi miring segitiga siku-siku '+c+' cm, salah satu sisi tegaknya '+a+' cm. Panjang sisi tegak lainnya adalah...',opsi:[b+' cm',(b+1)+' cm',(c-a)+' cm',(b-1)+' cm'],kunci:0},
+  {t:'Rumus teorema Pythagoras yang benar adalah...',opsi:['c² = a² + b²','c² = a² - b²','c = a + b','c² = a x b'],kunci:0},
+  {t:'(HOTS) Sebuah tangga disandarkan ke dinding. Jarak kaki tangga ke dinding '+a+' m, tinggi dinding yang dicapai tangga '+b+' m. Panjang tangga adalah...',opsi:[c+' m',(a+b)+' m',(c+2)+' m',(b-a)+' m'],kunci:0},
+  {t:'(HOTS) Kelompok bilangan yang merupakan tripel Pythagoras adalah...',opsi:[a+', '+b+', '+c,a+', '+b+', '+(c+1),'2, 3, 4','4, 5, 6'],kunci:0}
+ ]);
+}
     var L1=ambilLabel(d.uraian,'Pengertian'),L2=ambilLabel(d.uraian,'Contoh'),L3=ambilLabel(d.uraian,'Alasan'),L4=ambilLabel(d.uraian,'Pengamalan');
 if(L1&&L2&&L3&&L4)return acakKunci([
  {t:'Pengertian '+d.materi+' yang benar adalah...',opsi:[L1,L2,L3,L4],kunci:0},
