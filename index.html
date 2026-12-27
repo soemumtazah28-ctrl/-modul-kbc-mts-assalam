@@ -103,7 +103,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-s
   .pertemuan-box{page-break-inside:avoid!important;break-inside:avoid!important}
 }
 </style>
-</head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="logo KBC.jpeg"></head>
 <body>
 <header class="app-header">
 <div class="header-left">
@@ -982,5 +984,7 @@ getTP=function(d){
  button{display:none!important}
 }
 </style>
-</body>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script></body>
 </html>
