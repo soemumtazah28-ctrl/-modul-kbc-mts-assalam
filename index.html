@@ -307,8 +307,20 @@ function acakKunci(soal){
  });
  return soal;
 }
+  function ambilLabel(uraian,label){
+ var m=String(uraian||'').match(new RegExp('^'+label+'\\s*:\\s*(.+)$','im'));
+ return m?m[1].trim():'';
+}
   function buatSoalPG(d,contoh){
  var kat=kategoriMapel(d.mapel,d.materi),m=(d.materi+' '+d.uraian).toLowerCase(),kalimat=splitUraian(d.uraian);
+    var L1=ambilLabel(d.uraian,'Pengertian'),L2=ambilLabel(d.uraian,'Contoh'),L3=ambilLabel(d.uraian,'Alasan'),L4=ambilLabel(d.uraian,'Pengamalan');
+if(L1&&L2&&L3&&L4)return acakKunci([
+ {t:'Pengertian '+d.materi+' yang benar adalah...',opsi:[L1,L2,L3,L4],kunci:0},
+ {t:'Contoh yang sesuai dengan materi '+d.materi+' adalah...',opsi:[L2,L1,L4,L3],kunci:0},
+ {t:'Alasan / dasar dari materi '+d.materi+' adalah...',opsi:[L3,L4,L1,L2],kunci:0},
+ {t:'(HOTS) Pengamalan / penerapan '+d.materi+' yang paling tepat adalah...',opsi:[L4,L3,L2,L1],kunci:0},
+ {t:'(HOTS) Kesimpulan yang paling tepat setelah mempelajari '+d.materi+' adalah...',opsi:['Memahami pengertian, contoh, dan alasannya, lalu mengamalkannya dalam kehidupan sehari-hari.','Menghafal pengertiannya saja tanpa perlu mengamalkannya.','Materi ini tidak ada hubungannya dengan kehidupan sehari-hari.','Cukup mengetahui contohnya saja, tidak perlu memahami alasannya.'],kunci:0}
+]);
  if(kat==='matematika'&&/bilangan bulat/.test(m)){
   return acakKunci([
    {t:'Hasil dari 7 + (-3) adalah...',opsi:['10','4','-4','-10'],kunci:1},
