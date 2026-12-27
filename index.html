@@ -364,6 +364,142 @@ if(/kecepatan|massa jenis|gerak|glb/i.test(d.materi)){
   {t:'(HOTS) Sepeda bergerak '+v+' m/s. Dalam '+tt+' sekon, sepeda menempuh...',opsi:[s+' m',(s*2)+' m',(v*2)+' m',(s-10)+' m'],kunci:0}
  ]);
 }
+    if(/koding|kecerdasan artifisial|\bkka\b/i.test((d.mapel||'')+' '+d.materi)){
+ var a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*8);
+ return acakKunci([
+  {t:'Hasil dari kode print('+a+' + '+b+') adalah...',opsi:[a+b,a*b,''+a+b,a-b],kunci:0},
+  {t:'Urutan langkah-langkah logis untuk menyelesaikan masalah disebut...',opsi:['Algoritma','Variabel','Program','Data'],kunci:0},
+  {t:'Kode: x = '+a+'; x = x + '+b+'; print(x). Hasilnya adalah...',opsi:[a+b,a,b,a*b],kunci:0},
+  {t:'Perintah untuk mengulang kegiatan berkali-kali dalam koding disebut...',opsi:['Perulangan (loop)','Percabangan','Variabel','Komentar'],kunci:0},
+  {t:'(HOTS) Contoh Kecerdasan Artifisial dalam kehidupan sehari-hari adalah...',opsi:['Aplikasi yang mengenali wajah untuk membuka HP','Kalkulator biasa','Lampu yang menyala dengan saklar','Jam dinding analog'],kunci:0}
+ ]);
+}
+    if(/qurdis|qur.an hadis|al-qur.an|hadis/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'Potongan ayat بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ artinya adalah...',opsi:['Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang','Segala puji bagi Allah','Allah Maha Besar','Tiada tuhan selain Allah'],kunci:0},
+  {t:'Kata الْحَمْدُ لِلَّهِ artinya adalah...',opsi:['Segala puji bagi Allah','Dengan nama Allah','Maha Suci Allah','Allah Maha Besar'],kunci:0},
+  {t:'Hadis adalah...',opsi:['Perkataan, perbuatan, dan ketetapan Nabi Muhammad SAW','Firman Allah SWT','Perkataan para sahabat saja','Kitab suci umat Islam'],kunci:0},
+  {t:'Surah pertama dalam Al-Qur’an adalah...',opsi:['Al-Fatihah','Al-Baqarah','Al-Ikhlas','An-Nas'],kunci:0},
+  {t:'(HOTS) Ayat إِنَّ مَعَ الْعُسْرِ يُسْرًا mengajarkan bahwa...',opsi:['Sesudah kesulitan ada kemudahan','Kita harus berpuasa','Allah menciptakan langit','Manusia harus bersedekah'],kunci:0}
+ ]);
+}
+if(/fikih|fiqih|wudu|salat|shalat|puasa|zakat/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'Hukum melaksanakan salat lima waktu adalah...',opsi:['Wajib','Sunah','Mubah','Makruh'],kunci:0},
+  {t:'Salah satu yang membatalkan wudu adalah...',opsi:['Buang air kecil','Berbicara','Tersenyum','Berjalan'],kunci:0},
+  {t:'Rukun Islam yang kedua adalah...',opsi:['Mendirikan salat','Berpuasa Ramadan','Membayar zakat','Naik haji'],kunci:0},
+  {t:'Puasa Ramadan hukumnya wajib bagi muslim yang...',opsi:['Balig dan mampu','Masih kecil','Sedang sakit berat','Dalam perjalanan jauh saja'],kunci:0},
+  {t:'(HOTS) Ahmad berwudu lalu tertidur pulas. Wudunya...',opsi:['Batal, harus berwudu lagi','Tetap sah','Sunah diulang saja','Sah jika belum salat'],kunci:0}
+ ]);
+}
+if(/akidah|akhlak|iman|tauhid/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'Iman kepada Allah artinya...',opsi:['Meyakini Allah itu ada dan Maha Esa','Menghafal nama Allah saja','Beribadah karena takut manusia','Mengetahui sifat Allah saja'],kunci:0},
+  {t:'Sifat Allah Al-‘Alim artinya Allah Maha...',opsi:['Mengetahui','Melihat','Mendengar','Kuasa'],kunci:0},
+  {t:'Jumlah Rukun Iman ada...',opsi:['6','5','4','7'],kunci:0},
+  {t:'Akhlak terpuji kepada orang tua adalah...',opsi:['Berbakti dan berkata lembut','Membantah perintahnya','Berkata kasar','Mengabaikannya'],kunci:0},
+  {t:'(HOTS) Sifat wajib bagi Allah adalah sifat yang...',opsi:['Pasti ada pada Allah','Mungkin ada pada Allah','Tidak ada pada Allah','Ada pada manusia'],kunci:0}
+ ]);
+}
+if(/\bski\b|sejarah kebudayaan islam|sejarah islam/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'Nabi Muhammad SAW lahir di kota...',opsi:['Makkah','Madinah','Thaif','Yaman'],kunci:0},
+  {t:'Peristiwa hijrah Nabi Muhammad SAW adalah berpindah dari Makkah ke...',opsi:['Madinah','Thaif','Syam','Mesir'],kunci:0},
+  {t:'Khalifah pertama setelah Nabi Muhammad SAW wafat adalah...',opsi:['Abu Bakar Ash-Shiddiq','Umar bin Khattab','Utsman bin Affan','Ali bin Abi Thalib'],kunci:0},
+  {t:'Kerajaan Islam pertama di Indonesia adalah...',opsi:['Samudera Pasai','Demak','Mataram Islam','Aceh Darussalam'],kunci:0},
+  {t:'(HOTS) Piagam Madinah dibuat Nabi Muhammad SAW untuk...',opsi:['Mengatur kehidupan bersama masyarakat Madinah yang beragam','Menentukan arah kiblat','Mengumpulkan zakat','Membagi harta rampasan'],kunci:0}
+ ]);
+}
+if(/bahasa arab|mufradat|hiwar/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'Arti kata كِتَابٌ adalah...',opsi:['Buku','Pena','Meja','Pintu'],kunci:0},
+  {t:'Bahasa Arabnya “sekolah” adalah...',opsi:['مَدْرَسَةٌ','مَسْجِدٌ','بَيْتٌ','سُوقٌ'],kunci:0},
+  {t:'Sapaan ٱلسَّلَامُ عَلَيْكُمْ dijawab dengan...',opsi:['وَعَلَيْكُمُ ٱلسَّلَامُ','صَبَاحُ الْخَيْرِ','شُكْرًا','إِلَى اللِّقَاءِ'],kunci:0},
+  {t:'Arti kata قَلَمٌ adalah...',opsi:['Pena','Buku','Tas','Kursi'],kunci:0},
+  {t:'(HOTS) Kalimat أَنَا طَالِبٌ artinya adalah...',opsi:['Saya seorang siswa','Saya seorang guru','Dia seorang siswa','Kami siswa'],kunci:0}
+ ]);
+}
+if(/\bsbk\b|seni budaya|seni rupa|seni musik|seni tari/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'🎨 Warna merah dicampur warna kuning menghasilkan warna...',opsi:['Jingga/oranye','Hijau','Ungu','Cokelat'],kunci:0},
+  {t:'🥁 Alat musik pada gambar simbol ini dimainkan dengan cara...',opsi:['Dipukul','Ditiup','Dipetik','Digesek'],kunci:0},
+  {t:'🎭 Seni tari adalah seni yang menggunakan media utama berupa...',opsi:['Gerak tubuh','Suara','Warna','Kata-kata'],kunci:0},
+  {t:'🖌️ Alat yang digunakan untuk melukis dengan cat air adalah...',opsi:['Kuas','Pahat','Jarum','Gunting'],kunci:0},
+  {t:'(HOTS) 🎵 Urutan bunyi yang teratur dalam musik disebut...',opsi:['Irama','Warna','Gerak','Ruang'],kunci:0}
+ ]);
+}
+    if(/bahasa sunda|sunda/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'ᮘᮞ (basa) hartina dina basa Indonesia nyaeta...',opsi:['Bahasa','Buku','Sekolah','Rumah'],kunci:0},
+  {t:'Kecap “hatur nuhun” hartina...',opsi:['Terima kasih','Selamat pagi','Sampai jumpa','Mohon maaf'],kunci:0},
+  {t:'Undak usuk basa Sunda dipake pikeun...',opsi:['Nyocogkeun basa jeung saha urang nyarita','Nulis aksara Sunda','Ngapalkeun pupuh','Nyieun dongeng'],kunci:0},
+  {t:'Basa lemesna “dahar” nyaeta...',opsi:['Tuang','Sare','Mios','Calik'],kunci:0},
+  {t:'(HOTS) “Wilujeng enjing” diucapkeun dina waktu...',opsi:['Isuk-isuk / pagi hari','Beurang / siang hari','Sore hari','Peuting / malam hari'],kunci:0}
+ ]);
+}
+if(/bahasa inggris|english/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'The English word for “buku” is...',opsi:['Book','Pen','Table','Door'],kunci:0},
+  {t:'She ___ a student.',opsi:['is','am','are','be'],kunci:0},
+  {t:'The opposite of “big” is...',opsi:['Small','Tall','Long','Fast'],kunci:0},
+  {t:'“Good morning” means...',opsi:['Selamat pagi','Selamat malam','Terima kasih','Sampai jumpa'],kunci:0},
+  {t:'(HOTS) Read: “Ani has a cat. The cat is white.” What color is the cat?',opsi:['White','Black','Brown','Grey'],kunci:0}
+ ]);
+}
+if(/bahasa indonesia/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'Ide pokok paragraf adalah...',opsi:['Gagasan utama yang dibahas dalam paragraf','Kalimat terakhir paragraf','Judul bacaan','Contoh dalam paragraf'],kunci:0},
+  {t:'Kata baku yang benar adalah...',opsi:['Apotek','Apotik','Ijin','Nasehat'],kunci:0},
+  {t:'“Tangannya panjang” adalah contoh majas...',opsi:['Metafora','Personifikasi','Hiperbola','Ironi'],kunci:0},
+  {t:'Tanda baca yang digunakan di akhir kalimat tanya adalah...',opsi:['?','.',',','!'],kunci:0},
+  {t:'(HOTS) Bacaan: “Hujan turun deras. Sungai meluap. Warga mengungsi.” Penyebab warga mengungsi adalah...',opsi:['Sungai meluap','Hujan reda','Warga bermain','Sungai kering'],kunci:0}
+ ]);
+}
+if(/\bipa\b|biologi|fisika|kimia|fotosintesis/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'Proses tumbuhan membuat makanan dengan bantuan cahaya matahari disebut...',opsi:['Fotosintesis','Respirasi','Penguapan','Penyerbukan'],kunci:0},
+  {t:'Satuan gaya dalam SI adalah...',opsi:['Newton','Joule','Watt','Meter'],kunci:0},
+  {t:'Perubahan wujud cair menjadi gas disebut...',opsi:['Menguap','Membeku','Mencair','Mengembun'],kunci:0},
+  {t:'Bagian tumbuhan yang menyerap air dari tanah adalah...',opsi:['Akar','Daun','Batang','Bunga'],kunci:0},
+  {t:'(HOTS) Jika tumbuhan diletakkan di tempat gelap terus-menerus, tumbuhan akan...',opsi:['Layu karena tidak dapat berfotosintesis','Tumbuh lebih cepat','Berbunga lebih banyak','Daunnya makin hijau'],kunci:0}
+ ]);
+}
+if(/\bips\b|sejarah|geografi|ekonomi/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'Ibu kota negara Indonesia adalah...',opsi:['Jakarta','Bandung','Surabaya','Medan'],kunci:0},
+  {t:'Proklamasi kemerdekaan Indonesia dibacakan pada tanggal...',opsi:['17 Agustus 1945','17 Agustus 1944','10 November 1945','1 Juni 1945'],kunci:0},
+  {t:'Kegiatan menyalurkan barang dari produsen ke konsumen disebut...',opsi:['Distribusi','Produksi','Konsumsi','Investasi'],kunci:0},
+  {t:'Gunung tertinggi di Indonesia adalah...',opsi:['Puncak Jaya','Semeru','Kerinci','Rinjani'],kunci:0},
+  {t:'(HOTS) Peta yang menggambarkan permukaan bumi secara umum disebut peta...',opsi:['Umum','Tematik','Kadaster','Khusus'],kunci:0}
+ ]);
+}
+if(/ppkn|pancasila|kewarganegaraan/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'Sila pertama Pancasila berbunyi...',opsi:['Ketuhanan Yang Maha Esa','Kemanusiaan yang adil dan beradab','Persatuan Indonesia','Keadilan sosial bagi seluruh rakyat Indonesia'],kunci:0},
+  {t:'Lambang sila ketiga Pancasila adalah...',opsi:['Pohon beringin','Bintang','Rantai','Kepala banteng'],kunci:0},
+  {t:'Musyawarah dilakukan untuk mencapai...',opsi:['Mufakat','Kemenangan','Kekuasaan','Keuntungan pribadi'],kunci:0},
+  {t:'Hak anak di sekolah adalah...',opsi:['Mendapat pelajaran','Melanggar tata tertib','Mengganggu teman','Merusak fasilitas'],kunci:0},
+  {t:'(HOTS) Sikap yang sesuai sila kedua Pancasila adalah...',opsi:['Menolong teman yang kesulitan','Mengejek teman','Memilih-milih teman','Tidak peduli pada orang lain'],kunci:0}
+ ]);
+}
+if(/pjok|olahraga|penjas/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'⚽ Permainan sepak bola dimainkan oleh ... pemain dalam satu tim di lapangan.',opsi:['11','10','9','12'],kunci:0},
+  {t:'🏃 Sebelum berolahraga, kita harus melakukan...',opsi:['Pemanasan','Pendinginan','Tidur','Makan banyak'],kunci:0},
+  {t:'🏀 Induk organisasi bola basket di Indonesia adalah...',opsi:['PERBASI','PSSI','PBSI','PBVSI'],kunci:0},
+  {t:'Gerak dasar lokomotor adalah gerak...',opsi:['Berpindah tempat','Di tempat','Memutar badan saja','Mengayun tangan saja'],kunci:0},
+  {t:'(HOTS) Manfaat utama pemanasan adalah...',opsi:['Mengurangi risiko cedera','Membuat cepat lelah','Menambah berat badan','Menghilangkan haus'],kunci:0}
+ ]);
+}
+if(/informatika|tik|komputer/i.test((d.mapel||'')+' '+d.materi)){
+ return acakKunci([
+  {t:'Perangkat untuk memasukkan data ke komputer adalah...',opsi:['Keyboard','Monitor','Printer','Speaker'],kunci:0},
+  {t:'Otak dari komputer disebut...',opsi:['CPU','Monitor','Mouse','Harddisk'],kunci:0},
+  {t:'Jaringan komputer yang mencakup seluruh dunia disebut...',opsi:['Internet','Intranet','LAN','Bluetooth'],kunci:0},
+  {t:'Sikap aman saat menggunakan internet adalah...',opsi:['Tidak membagikan kata sandi','Membagikan alamat rumah','Klik semua tautan','Memberi data pribadi ke orang asing'],kunci:0},
+  {t:'(HOTS) File yang berisi gambar biasanya berakhiran...',opsi:['.jpg','.mp3','.docx','.xlsx'],kunci:0}
+ ]);
+}
     var L1=ambilLabel(d.uraian,'Pengertian'),L2=ambilLabel(d.uraian,'Contoh'),L3=ambilLabel(d.uraian,'Alasan'),L4=ambilLabel(d.uraian,'Pengamalan');
 if(L1&&L2&&L3&&L4)return acakKunci([
  {t:'Pengertian '+d.materi+' yang benar adalah...',opsi:[L1,L2,L3,L4],kunci:0},
