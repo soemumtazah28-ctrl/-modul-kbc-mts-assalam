@@ -806,7 +806,7 @@ function generateModul(notify){
  +'<p class="doc-subhead">1. Asesmen Diagnostik</p><p>'+esc(pemantik)+'</p>'
  +'<p class="doc-subhead">2. Asesmen Formatif ('+esc(d.model)+')</p><p>'+esc(modelDetail.asesmen)+' Observasi diskusi dan hasil LKPD selama pembelajaran.</p>'
  +'<p class="doc-subhead">3. Asesmen Sumatif</p><p><b>A. Soal Pilihan Ganda — 5 Soal</b></p>'+pgHTML
- +'<p><b>Kunci Jawaban PG (Untuk Guru):</b> '+kunci+'</p>'
++'<p><b>Kunci Jawaban PG (Untuk Guru):</b> '+kunci+'</p>'+bahas
  +'<p><b>B. Soal Essay / Uraian — 3 Soal</b></p><ol class="doc-list">'+essay.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ol>'
  +'<table class="doc-table"><tr><th>Aspek</th><th>Sangat Baik (4)</th><th>Baik (3)</th><th>Cukup (2)</th><th>Perlu Bimbingan (1)</th></tr>'
  +'<tr><td>Pemahaman Konsep</td><td>Menjelaskan dengan tepat dan lengkap</td><td>Menjelaskan dengan tepat</td><td>Menjelaskan sebagian</td><td>Belum mampu menjelaskan</td></tr>'
