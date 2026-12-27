@@ -298,6 +298,32 @@ function getTP(d){
 }
 function getATP(d){var tp=getTP(d);return tp.map((t,i)=>'TP '+(i+1)+': '+t).join(' ')}
 function acakKunci(soal){
+   var gabung=soal.map(function(s){return s.t}).join(' '),ekstra=[];
+ if(/بِسْمِ|Hadis adalah/.test(gabung))ekstra=[
+  {t:'Arti kata رَبِّ الْعَالَمِينَ adalah...',opsi:['Tuhan semesta alam','Raja manusia','Maha Pengasih','Hari pembalasan'],kunci:0},
+  {t:'Surah Al-Ikhlas menjelaskan tentang...',opsi:['Ke-Esa-an Allah','Kisah nabi','Hukum puasa','Hari kiamat'],kunci:0},
+  {t:'Kitab suci yang diturunkan kepada Nabi Muhammad SAW adalah...',opsi:['Al-Qur’an','Taurat','Zabur','Injil'],kunci:0}];
+ else if(/membatalkan wudu|Rukun Islam yang kedua/.test(gabung))ekstra=[
+  {t:'Salat yang jumlah rakaatnya 3 adalah salat...',opsi:['Magrib','Isya','Zuhur','Subuh'],kunci:0},
+  {t:'Syarat sah salat salah satunya adalah...',opsi:['Suci dari hadas','Berbicara saat salat','Menghadap ke mana saja','Tanpa wudu'],kunci:0},
+  {t:'Zakat fitrah dikeluarkan pada bulan...',opsi:['Ramadan','Muharam','Rajab','Safar'],kunci:0}];
+ else if(/Iman kepada Allah|Rukun Iman/.test(gabung))ekstra=[
+  {t:'Malaikat yang bertugas menyampaikan wahyu adalah...',opsi:['Jibril','Mikail','Israfil','Izrail'],kunci:0},
+  {t:'Iman kepada hari akhir artinya meyakini adanya...',opsi:['Kehidupan setelah kematian','Malaikat','Kitab suci','Nabi dan rasul'],kunci:0},
+  {t:'Sikap jujur termasuk akhlak...',opsi:['Terpuji','Tercela','Biasa saja','Terlarang'],kunci:0}];
+ else if(/hijrah Nabi|Khalifah pertama/.test(gabung))ekstra=[
+  {t:'Perang pertama antara kaum muslimin dan Quraisy adalah Perang...',opsi:['Badar','Uhud','Khandaq','Tabuk'],kunci:0},
+  {t:'Wali Songo menyebarkan Islam di pulau...',opsi:['Jawa','Sumatra','Kalimantan','Sulawesi'],kunci:0},
+  {t:'Masjid pertama yang dibangun Nabi Muhammad SAW adalah Masjid...',opsi:['Quba','Nabawi','Aqsa','Haram'],kunci:0}];
+ else if(/كِتَابٌ|مَدْرَسَةٌ/.test(gabung))ekstra=[
+  {t:'Arti kata مَسْجِدٌ adalah...',opsi:['Masjid','Sekolah','Pasar','Rumah'],kunci:0},
+  {t:'Bahasa Arabnya “guru” (laki-laki) adalah...',opsi:['مُدَرِّسٌ','طَالِبٌ','طَبِيبٌ','تَاجِرٌ'],kunci:0},
+  {t:'Arti kata صَبَاحُ الْخَيْرِ adalah...',opsi:['Selamat pagi','Selamat malam','Terima kasih','Sampai jumpa'],kunci:0}];
+ else if(/🎨|🥁/.test(gabung))ekstra=[
+  {t:'🔵🟡 Warna biru dicampur warna kuning menghasilkan warna...',opsi:['Hijau','Ungu','Jingga','Merah muda'],kunci:0},
+  {t:'🎸 Alat musik gitar dimainkan dengan cara...',opsi:['Dipetik','Ditiup','Dipukul','Digesek'],kunci:0},
+  {t:'Motif batik yang terkenal dari Yogyakarta adalah...',opsi:['Parang','Songket','Ulos','Tenun ikat'],kunci:0}];
+ soal=soal.concat(ekstra);
    soal.sort(function(){return Math.random()-0.5});
    if(soal.length>5)soal=soal.slice(0,5);
  var pola=['A','B','C','D','ABCD'[Math.floor(Math.random()*4)]].sort(function(){return Math.random()-0.5});
