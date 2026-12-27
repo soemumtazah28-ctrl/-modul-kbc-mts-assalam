@@ -908,6 +908,78 @@ document.getElementById('btnCopyPrompt').onclick=function(){
  navigator.clipboard.writeText(prompt).then(()=>showToast('📋 Prompt AI disalin!'));
 };
 renderHeaderImages();pasangJejak();autoFillContoh();autoFillTanya();generateModul(false);
+  function tambahVariasi(teks){
+ var pool=[
+  ' Guru mengaitkannya dengan pengalaman peserta didik di lingkungan madrasah dan di rumah.',
+  ' Peserta didik diajak menyebutkan contoh lain yang pernah mereka alami sendiri.',
+  ' Kegiatan ini melatih peserta didik berpikir kritis dan berani menyampaikan pendapat.',
+  ' Guru memberi penguatan dan apresiasi kepada peserta didik yang berani mencoba.',
+  ' Peserta didik bekerja berpasangan, saling memeriksa, lalu mempresentasikan hasilnya.',
+  ' Di akhir kegiatan, peserta didik menuliskan satu hal baru yang mereka pelajari hari ini.',
+  ' Guru menekankan nilai kejujuran, tanggung jawab, dan kerja sama selama kegiatan berlangsung.',
+  ' Peserta didik yang sudah paham membantu temannya yang masih mengalami kesulitan.'
+ ];
+ return teks+pool[Math.floor(Math.random()*pool.length)];
+}
+  var _contohAsli=buatContohNyata;
+buatContohNyata=function(mapel,materi,uraian){
+ return tambahVariasi(_contohAsli(mapel,materi,uraian));
+};
+  var _pemantikAsli=buatPertanyaanPemantik;
+buatPertanyaanPemantik=function(mapel,materi,uraian){
+ var pool=[
+  ' Siapa yang pernah mengalami hal seperti itu?',
+  ' Menurut kalian, mengapa hal itu bisa terjadi?',
+  ' Apa yang akan kalian lakukan jika mengalaminya?',
+  ' Coba ceritakan kepada teman sebangkumu.',
+  ' Kira-kira apa hubungannya dengan pelajaran kita hari ini?'
+ ];
+ return _pemantikAsli(mapel,materi,uraian)+pool[Math.floor(Math.random()*pool.length)];
+};
+  var _modelAsli=getModelDetail;
+getModelDetail=function(d,contoh){
+ var r=_modelAsli(d,contoh);
+ var kegiatan=[
+  '<b>Diskusi Berpasangan:</b> Peserta didik berdiskusi dengan teman sebangku tentang bagian materi yang paling menarik, lalu menyampaikan hasilnya.',
+  '<b>Tanya Jawab:</b> Guru memberi kesempatan peserta didik mengajukan pertanyaan, teman lain mencoba menjawab terlebih dahulu.',
+  '<b>Refleksi Singkat:</b> Peserta didik menuliskan satu hal yang sudah dipahami dan satu hal yang masih ingin ditanyakan.',
+  '<b>Permainan Edukatif:</b> Guru mengadakan kuis cepat berpasangan untuk memeriksa pemahaman peserta didik.',
+  '<b>Presentasi Bergilir:</b> Beberapa peserta didik menyampaikan hasil kerjanya secara bergiliran di depan kelas.'
+ ];
+ var tanya=[
+  'Tuliskan satu contoh lain dari materi ini yang kamu temukan di rumah!',
+  'Bagian mana dari materi ini yang paling sulit menurutmu? Mengapa?',
+  'Tuliskan kesimpulanmu dengan bahasamu sendiri!',
+  'Apa manfaat mempelajari materi ini dalam kehidupan sehari-hari?'
+ ];
+ if(r&&r.inti)r.inti.push(kegiatan[Math.floor(Math.random()*kegiatan.length)]);
+ if(r&&r.lkpd)r.lkpd.push(tanya[Math.floor(Math.random()*tanya.length)]);
+ return r;
+};
+  var _tpAsli=getTP;
+getTP=function(d){
+ var tp=_tpAsli(d);
+ var pool=[
+  'Mempresentasikan hasil diskusi tentang '+d.materi+' dengan percaya diri dan santun.',
+  'Bekerja sama dalam kelompok untuk menyelesaikan tugas terkait '+d.materi+' dengan tanggung jawab.',
+  'Menunjukkan sikap disiplin dan jujur selama mempelajari '+d.materi+'.',
+  'Membuat kesimpulan tentang '+d.materi+' dengan bahasa sendiri secara runtut.',
+  'Menghubungkan '+d.materi+' dengan pengalaman sehari-hari di rumah dan di madrasah.'
+ ];
+ tp.push(pool[Math.floor(Math.random()*pool.length)]);
+ return tp;
+};
 </script>
+  <style>
+@media print{
+ @page{ @bottom-center{content:"Halaman " counter(page) " dari " counter(pages);font-size:9pt;color:#666} }
+ thead{display:table-header-group}
+ tr{page-break-inside:avoid;break-inside:avoid}
+ h1,h2,h3{page-break-after:avoid;break-after:avoid}
+ img{max-width:100%}
+ a{color:#000;text-decoration:none}
+ button{display:none!important}
+}
+</style>
 </body>
 </html>
