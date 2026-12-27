@@ -762,7 +762,7 @@ function generateModul(notify){
   +'<li><b>Meaningful &amp; Joyful:</b> Guru memberi penguatan dan nilai cinta (KBC) dalam suasana belajar yang menyenangkan.</li></ol>'
   +'<p class="doc-subhead">C. Penutup (10 Menit)</p><ol class="doc-list"><li>Refleksi pertemuan '+(i+1)+': apa yang dipelajari dan dirasakan hari ini.</li><li>Kesimpulan bersama, menyampaikan rencana pertemuan berikutnya, dan doa penutup.</li></ol></div>';
   lkpdHTML+='<div class="doc-box"><p><b>LKPD Pertemuan '+(i+1)+' — '+esc(pd.judul)+'</b></p>'
-  +'<p>Nama Kelompok: .................... &nbsp; Kelas: '+esc+'</p><ol class="doc-list">'
++'<p>Nama Kelompok: .................... &nbsp; Kelas: '+esc(String(d.kelas).replace(/kelas/i,'').trim())+'</p><ol class="doc-list">'
   +pd.lkpd.map(s=>'<li>'+s+'</li>').join('')+'</ol></div>';
  }
  var soal=buatSoalPG(d,contoh),essay=buatEssay(d,contoh,pemantik);
