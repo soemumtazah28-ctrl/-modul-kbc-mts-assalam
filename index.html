@@ -770,6 +770,7 @@ function generateModul(notify){
   return'<p><b>'+(i+1)+'.</b> '+esc(s.t)+'</p>'+s.opsi.map(function(o,k){return'<p style="margin-left:20px">'+'ABCD'[k]+'. '+esc(o)+'</p>'}).join('');
  }).join('');
  var kunci=soal.map(function(s,i){return(i+1)+'. '+'ABCD'[s.kunci]}).join(' &nbsp;|&nbsp; ');
+  var bahas='<p><b>Pembahasan PG:</b></p><ol class="doc-list">'+soal.map(function(s){var bnr=s.opsi[s.kunci];var tpl=['Jawaban <b>'+'ABCD'[s.kunci]+'</b> tepat karena '+bnr.charAt(0).toLowerCase()+bnr.slice(1)+' sesuai konsep '+d.materi+'.','Pilihan <b>'+'ABCD'[s.kunci]+'</b> yang benar, sebab '+bnr.charAt(0).toLowerCase()+bnr.slice(1)+' adalah inti dari '+d.materi+'.','Kunci <b>'+'ABCD'[s.kunci]+'</b>: '+bnr+' merupakan pernyataan yang paling sesuai dengan materi '+d.materi+'.'];return '<li>'+tpl[Math.floor(Math.random()*tpl.length)]+'</li>'}).join('')+'</ol>';
  var glos=getGlosarium(d).map(g=>'<tr><td>'+esc(g[0])+'</td><td>'+esc(g[1])+'</td></tr>').join('');
  var pustaka=getPustaka(d).map(p=>'<li>'+esc(p)+'</li>').join('');
  var pengawasRow=d.pengawas?'<tr><td>Pengawas Madrasah</td><td>'+esc(d.pengawas)+(d.nipPengawas?'<br>'+esc(d.nipPengawas):'')+'</td></tr>':'';
