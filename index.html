@@ -281,7 +281,7 @@ function buatPertanyaanPemantik(mapel,materi,uraian){
  if(kat==='matematika'&&/bilangan bulat/.test(m))return'Dalam kehidupan sehari-hari, kapan kita membutuhkan '+materi+'? Apa yang terjadi jika kita salah menghitung atau tidak teliti dalam berhitung?';
  if(kat==='matematika')return'Di mana kamu pernah menggunakan '+materi+' dalam kehidupan sehari-hari? Apa akibatnya jika perhitunganmu keliru?';
  if(kat==='ipa')return'Pernahkah kamu mengamati peristiwa yang berkaitan dengan '+materi+' di sekitarmu? Mengapa peristiwa itu bisa terjadi?';
- if(kat==='agama')return'Mengapa Allah memerintahkan kita terkait '+materi+'? Apa yang kamu rasakan ketika mengamalkannya dengan ikhlas?';
+ if(kat==='agama'&&/asmaul husna|al-alim|as-sami|al-bashir|al-khabir/.test(m))return'Apa yang kamu ketahui tentang arti Al-Alim, As-Sami\', Al-Bashir, dan Al-Khabir? Pernahkah kamu merasa Allah selalu melihat dan mendengar perbuatanmu? Ceritakan singkat!'; if(kat==='agama')return'Apa yang sudah kamu ketahui tentang '+materi+'? Pernahkah kamu mengamalkannya dalam kehidupan sehari-hari? Ceritakan singkat!';
  return'Dalam kehidupan sehari-hari, kapan kita membutuhkan '+materi+'? Mengapa materi ini penting untuk dipelajari?';
 }
 function splitUraian(u){if(!u||!u.trim())return[];var parts=u.trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/);return parts.map(s=>s.trim()).filter(s=>s.length>3)}
